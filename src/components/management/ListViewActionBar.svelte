@@ -12,7 +12,8 @@ import {Dmart,RequestType,ResourceType} from "@edraj/tsdmart";
 import {Level, showToast} from "@/utils/toast";
 import {searchListView} from "@/stores/management/triggers";
 import {user} from "@/stores/user";
-
+import {goto,params} from "@roxi/routify";
+$goto
 let {space_name,subpath}:{space_name:string,subpath:string} = $props();
 
 let canCreate = $state(false);
@@ -98,10 +99,15 @@ async function handleBulkDelete() {
     }
 }
 
-let searchInput = "";
+let searchInput = $searchListView;
 async function handleSearch(e){
     searchListView.set(searchInput);
-    await $currentListView.fetchPageRecords()
+    if(searchInput){
+        $goto('$leaf', {...$params, 'search': searchInput});
+    } else {
+        $goto('$leaf', $params);
+    }
+    await $currentListView.fetchPageRecords();
 }
 
 

@@ -79,7 +79,10 @@
   }
 
   let total: number = $state(null);
-  const { sortBy, sortOrder, page } = $params;
+  const { sortBy, sortOrder, page, search } = $params;
+  if(search){
+    $searchListView = search;
+  }
   let sort = {
       sort_by: (sortBy ?? sort_by) || "shortname", // descending
       sort_order: (sortOrder ?? sort_order) || "ascending",
@@ -129,7 +132,7 @@
   );
 
   function setQueryParam(pair: any) {
-    $goto('$leaf', pair)
+    $goto('$leaf', {...$params, ...pair})
   }
 
   function setNumberOfPages() {
