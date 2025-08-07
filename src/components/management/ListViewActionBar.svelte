@@ -1,5 +1,8 @@
 <script lang="ts">
-import {FileCirclePlusOutline,UploadOutline, DownloadOutline,TrashBinOutline,SearchOutline,ClockArrowOutline} from "flowbite-svelte-icons";
+import {
+    FileCirclePlusOutline,UploadOutline, DownloadOutline,TrashBinOutline,SearchOutline,ClockArrowOutline,
+    CloseOutline
+} from "flowbite-svelte-icons";
 import {Button, Input, ButtonGroup, InputAddon, Modal} from "flowbite-svelte";
 import ModalCreateEntry from "@/components/management/Modals/ModalCreateEntry.svelte";
 import ModalCSVUpload from "@/components/management/Modals/ModalCSVUpload.svelte";
@@ -99,12 +102,13 @@ async function handleBulkDelete() {
     }
 }
 
-let searchInput = $searchListView;
+let searchInput = $state($searchListView);
 async function handleSearch(e){
     searchListView.set(searchInput);
     if(searchInput){
         $goto('$leaf', {...$params, 'search': searchInput});
     } else {
+        delete $params.search;
         $goto('$leaf', $params);
     }
     await $currentListView.fetchPageRecords();
@@ -170,7 +174,12 @@ async function restoreEntries() {
     <div class="w-1/2">
         <form on:submit|preventDefault={handleSearch}>
             <ButtonGroup class="w-full">
-                <Input id="website-admin" placeholder="Search..." bind:value={searchInput} />
+                <Input id="website-admin" placeholder="Search..." bind:value={searchInput} type="search"/>
+                {#if searchInput.length > 0}
+                    <InputAddon class="cursor-pointer" onclick={()=>{searchInput=''}}>
+                        <CloseOutline class="h-4 w-4 text-gray-500 dark:text-gray-400" />
+                    </InputAddon>
+                {/if}
                 <InputAddon class="cursor-pointer" onclick={handleSearch}>
                     <SearchOutline class="h-4 w-4 text-gray-500 dark:text-gray-400" />
                 </InputAddon>
