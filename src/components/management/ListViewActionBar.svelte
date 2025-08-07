@@ -176,7 +176,7 @@ async function restoreEntries() {
             <ButtonGroup class="w-full">
                 <Input id="website-admin" placeholder="Search..." bind:value={searchInput} type="search"/>
                 {#if searchInput.length > 0}
-                    <InputAddon class="cursor-pointer" onclick={()=>{searchInput=''}}>
+                    <InputAddon class="cursor-pointer" onclick={(e)=>{searchInput='';handleSearch(e)}}>
                         <CloseOutline class="h-4 w-4 text-gray-500 dark:text-gray-400" />
                     </InputAddon>
                 {/if}
