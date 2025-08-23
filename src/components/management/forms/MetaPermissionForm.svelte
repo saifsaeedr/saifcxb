@@ -19,10 +19,12 @@
 
     let {
         formData = $bindable(),
-        validateFn = $bindable()
+        validateFn = $bindable(),
+        readOnly = false
     }: {
         formData: any,
         validateFn: () => boolean
+        readOnly: boolean,
     } = $props();
 
     let form;
@@ -239,25 +241,29 @@
             <Label class="mb-2">
                 Resource Types
             </Label>
-            <div class="flex space-x-2">
-                <Select
-                        class="flex-grow"
-                        placeholder="Select resource type"
-                        items={resourceTypeOptions}
-                        bind:value={selectedResourceType} />
-                <Button class="bg-primary" size="sm" onclick={addResourceType}>
-                    <PlusOutline size="md" />
-                </Button>
-            </div>
+            {#if !readOnly}
+                <div class="flex space-x-2">
+                    <Select
+                            class="flex-grow"
+                            placeholder="Select resource type"
+                            items={resourceTypeOptions}
+                            bind:value={selectedResourceType} />
+                    <Button class="bg-primary" size="sm" onclick={addResourceType}>
+                        <PlusOutline size="md" />
+                    </Button>
+                </div>
+            {/if}
 
             {#if formData.resource_types.length > 0}
                 <div class="mt-2 flex flex-wrap gap-2">
                     {#each formData.resource_types as item}
                         <div class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full flex items-center">
                             <span>{item}</span>
-                            <button class="ml-2 text-blue-600" type="button" onclick={() => removeResourceType(item)}>
-                                ×
-                            </button>
+                            {#if !readOnly}
+                                <button class="ml-2 text-blue-600" type="button" onclick={() => removeResourceType(item)}>
+                                    ×
+                                </button>
+                            {/if}
                         </div>
                     {/each}
                 </div>
@@ -270,28 +276,31 @@
 
         <div class="mb-4">
             <Label class="mb-2">
-                
                 Actions
             </Label>
-            <div class="flex space-x-2">
-                <Select
-                        class="flex-grow"
-                        placeholder="Select action"
-                        items={requestTypeOptions}
-                        bind:value={selectedAction} />
-                <Button class="bg-primary" size="sm" onclick={addAction}>
-                    <PlusOutline size="md" />
-                </Button>
-            </div>
+            {#if !readOnly}
+                <div class="flex space-x-2">
+                    <Select
+                            class="flex-grow"
+                            placeholder="Select action"
+                            items={requestTypeOptions}
+                            bind:value={selectedAction} />
+                    <Button class="bg-primary" size="sm" onclick={addAction}>
+                        <PlusOutline size="md" />
+                    </Button>
+                </div>
+            {/if}
 
             {#if formData.actions.length > 0}
                 <div class="mt-2 flex flex-wrap gap-2">
                     {#each formData.actions as item}
                         <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full flex items-center">
                             <span>{item}</span>
-                            <button class="ml-2 text-green-600" type="button" onclick={() => removeAction(item)}>
-                                ×
-                            </button>
+                            {#if !readOnly}
+                                <button class="ml-2 text-green-600" type="button" onclick={() => removeAction(item)}>
+                                    ×
+                                </button>
+                            {/if}
                         </div>
                     {/each}
                 </div>
@@ -310,50 +319,51 @@
         </span>
                 {/snippet}
                 <div class="p-4 space-y-4">
-                    <div class="mb-4">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <Label class="mb-2">Space</Label>
-                                {#if loadingSpaces}
-                                    <div class="flex items-center gap-2">
-                                        <Spinner size="4" />
-                                        <span class="text-gray-500">Loading spaces...</span>
-                                    </div>
-                                {:else}
-                                    <Select
-                                            class="flex-grow"
-                                            placeholder="Select space"
-                                            items={spaces}
-                                            bind:value={selectedSpace}
-                                    />
-                                {/if}
-                            </div>
-
-                            <div>
-                                <Label class="mb-2">Subpath</Label>
-                                {#if loadingSubpaths}
-                                    <div class="flex items-center gap-2">
-                                        <Spinner size="4" />
-                                        <span class="text-gray-500">Loading subpaths...</span>
-                                    </div>
-                                {:else}
-                                    <div class="flex space-x-2">
+                    {#if !readOnly}
+                        <div class="mb-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <Label class="mb-2">Space</Label>
+                                    {#if loadingSpaces}
+                                        <div class="flex items-center gap-2">
+                                            <Spinner size="4" />
+                                            <span class="text-gray-500">Loading spaces...</span>
+                                        </div>
+                                    {:else}
                                         <Select
                                                 class="flex-grow"
-                                                placeholder="Select subpath"
-                                                items={subpaths}
-                                                bind:value={selectedSubpath}
-                                                disabled={!selectedSpace}
+                                                placeholder="Select space"
+                                                items={spaces}
+                                                bind:value={selectedSpace}
                                         />
-                                        <Button class="bg-primary" size="sm" onclick={addSubpathToSpace} disabled={!selectedSpace || !selectedSubpath}>
-                                            <PlusOutline size="md" />
-                                        </Button>
-                                    </div>
-                                {/if}
+                                    {/if}
+                                </div>
+
+                                <div>
+                                    <Label class="mb-2">Subpath</Label>
+                                    {#if loadingSubpaths}
+                                        <div class="flex items-center gap-2">
+                                            <Spinner size="4" />
+                                            <span class="text-gray-500">Loading subpaths...</span>
+                                        </div>
+                                    {:else}
+                                        <div class="flex space-x-2">
+                                            <Select
+                                                    class="flex-grow"
+                                                    placeholder="Select subpath"
+                                                    items={subpaths}
+                                                    bind:value={selectedSubpath}
+                                                    disabled={!selectedSpace}
+                                            />
+                                            <Button class="bg-primary" size="sm" onclick={addSubpathToSpace} disabled={!selectedSpace || !selectedSubpath}>
+                                                <PlusOutline size="md" />
+                                            </Button>
+                                        </div>
+                                    {/if}
+                                </div>
                             </div>
                         </div>
-                    </div>
-
+                    {/if}
                     {#if Object.keys(formData.subpaths).length > 0}
                         <div class="mt-4 border rounded-lg p-4 bg-gray-50">
                             {#each subpathEntries as [space, paths]}
@@ -363,13 +373,15 @@
                                         {#each paths as path}
                                             <div class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full flex items-center">
                                                 <span>{path}</span>
-                                                <button
-                                                        class="ml-2 text-purple-600 hover:text-purple-800"
-                                                        type="button"
-                                                        onclick={() => removeSubpath(space, path)}
-                                                >
-                                                    ×
-                                                </button>
+                                                {#if !readOnly}
+                                                    <button
+                                                            class="ml-2 text-purple-600 hover:text-purple-800"
+                                                            type="button"
+                                                            onclick={() => removeSubpath(space, path)}
+                                                    >
+                                                        ×
+                                                    </button>
+                                                {/if}
                                             </div>
                                         {/each}
                                     </div>
@@ -388,28 +400,32 @@
                 {#snippet header()}<span>Conditions</span>{/snippet}
                 <div class="p-4 space-y-4">
                     <div class="mb-4">
-                        <div class="flex space-x-2">
-                            <Select
-                                    class="flex-grow"
-                                    placeholder="Select condition"
-                                    items={[
-                                        { name: "own", value: "own" },
-                                        { name: "is_active", value: "is_active" }
-                                    ]}
-                                    bind:value={newCondition} />
-                            <Button class="bg-primary" size="sm" onclick={addCondition}>
-                                <PlusOutline size="md" />
-                            </Button>
-                        </div>
+                        {#if !readOnly}
+                            <div class="flex space-x-2">
+                                <Select
+                                        class="flex-grow"
+                                        placeholder="Select condition"
+                                        items={[
+                                            { name: "own", value: "own" },
+                                            { name: "is_active", value: "is_active" }
+                                        ]}
+                                        bind:value={newCondition} />
+                                <Button class="bg-primary" size="sm" onclick={addCondition}>
+                                    <PlusOutline size="md" />
+                                </Button>
+                            </div>
+                        {/if}
 
                         {#if formData.conditions.length > 0}
                             <div class="mt-2 flex flex-wrap gap-2">
                                 {#each formData.conditions as item}
                                     <div class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full flex items-center">
                                         <span>{item}</span>
-                                        <button class="ml-2 text-yellow-600" type="button" onclick={() => removeCondition(item)}>
-                                            ×
-                                        </button>
+                                        {#if !readOnly}
+                                            <button class="ml-2 text-yellow-600" type="button" onclick={() => removeCondition(item)}>
+                                                ×
+                                            </button>
+                                        {/if}
                                     </div>
                                 {/each}
                             </div>
@@ -430,21 +446,25 @@
                 {/snippet}
                 <div class="p-4 space-y-4">
                     <div class="mb-4">
-                        <div class="flex space-x-2">
-                            <Input placeholder="Add restricted field" bind:value={newRestrictedField} />
-                            <Button class="bg-primary" size="sm" onclick={addRestrictedField}>
-                                <PlusOutline size="md" />
-                            </Button>
-                        </div>
+                        {#if !readOnly}
+                            <div class="flex space-x-2">
+                                <Input placeholder="Add restricted field" bind:value={newRestrictedField} />
+                                <Button class="bg-primary" size="sm" onclick={addRestrictedField}>
+                                    <PlusOutline size="md" />
+                                </Button>
+                            </div>
+                        {/if}
 
                         {#if formData.restricted_fields.length > 0}
                             <div class="mt-2 flex flex-wrap gap-2">
                                 {#each formData.restricted_fields as item}
                                     <div class="bg-red-100 text-red-800 px-3 py-1 rounded-full flex items-center">
                                         <span>{item}</span>
-                                        <button class="ml-2 text-red-600" type="button" onclick={() => removeRestrictedField(item)}>
-                                            ×
-                                        </button>
+                                        {#if !readOnly}
+                                            <button class="ml-2 text-red-600" type="button" onclick={() => removeRestrictedField(item)}>
+                                                ×
+                                            </button>
+                                        {/if}
                                     </div>
                                 {/each}
                             </div>

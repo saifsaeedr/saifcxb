@@ -1,9 +1,10 @@
 <script lang="ts">
     import ListView from "@/components/management/ListView.svelte";
-    import {Dmart, RequestType, ResourceType, type ResponseEntry} from "@edraj/tsdmart";
+    import {Dmart, QueryType, RequestType, ResourceType, type ResponseEntry} from "@edraj/tsdmart";
     import {checkAccess} from "@/utils/checkAccess";
     import {
         ClockOutline,
+        ShareNodesSolid,
         DrawSquareSolid,
         EditOutline,
         EyeSolid,
@@ -11,9 +12,9 @@
         ListOutline,
         PaperClipOutline,
         RectangleListOutline,
+        RefreshOutline,
         TrashBinOutline,
         TrashBinSolid,
-        RefreshOutline,
     } from "flowbite-svelte-icons";
     import {JSONEditor, Mode} from "svelte-jsoneditor";
     import {jsonEditorContentParser} from "@/utils/jsonEditor";
@@ -28,20 +29,22 @@
     import MetaRoleForm from "@/components/management/forms/MetaRoleForm.svelte";
     import MetaPermissionForm from "@/components/management/forms/MetaPermissionForm.svelte";
     import {untrack} from "svelte";
-    import {goto,params} from "@roxi/routify";
-    $goto
+    import {goto, params} from "@roxi/routify";
     import HistoryListView from "@/components/management/HistoryListView.svelte";
     import {removeEmpty} from "@/utils/renderer/schemaEntryRenderer";
     import MetaTicketForm from "@/components/management/forms/MetaTicketForm.svelte";
     import WorkflowDiagram from "@/components/management/diagram/WorkflowDiagram.svelte";
     import SchemaDiagram from "@/components/management/diagram/SchemaDiagram.svelte";
-    import {Modal, Button, Card} from "flowbite-svelte";
+    import {Button, Card, Modal} from "flowbite-svelte";
     import {searchListView} from "@/stores/management/triggers";
     import {isDeepEqual} from "@/utils/compare";
     import {user} from "@/stores/user";
     import PayloadFrom from "@/components/management/forms/PayloadFrom.svelte";
     import {getParentPath} from "@/utils/helpers";
     import {getChildren} from "@/lib/dmart_services";
+    import RolesExplorer from "@/components/management/renderers/RolesExplorer.svelte";
+    import PermissionsExplorer from "@/components/management/renderers/PermissionsExplorer.svelte";
+    $goto
 
 
     enum TabMode {
@@ -51,6 +54,8 @@
         attachments = 3,
         history = 4,
         diagram = 5,
+        roles_explorer = 6,
+        permissions_explorer = 7,
     }
 
     let {
@@ -488,6 +493,38 @@
                     </div>
                 </button>
             </li>
+            {#if resource_type === ResourceType.user}
+                <li role="presentation">
+                    <button
+                        class="inline-flex items-center p-4 border-b-2 rounded-t-lg {activeTab === TabMode.roles_explorer ? 'text-blue-600 border-blue-600' : 'border-transparent hover:text-gray-600 hover:border-gray-300'}"
+                        type="button"
+                        role="tab"
+                        aria-selected={activeTab === TabMode.roles_explorer}
+                        onclick={() => activeTab = TabMode.roles_explorer}
+                    >
+                        <div class="flex items-center gap-2">
+                            <ShareNodesSolid size="md" />
+                            <p>Role explorer</p>
+                        </div>
+                    </button>
+                </li>
+            {/if}
+            {#if resource_type === ResourceType.role}
+                <li role="presentation">
+                    <button
+                            class="inline-flex items-center p-4 border-b-2 rounded-t-lg {activeTab === TabMode.permissions_explorer ? 'text-blue-600 border-blue-600' : 'border-transparent hover:text-gray-600 hover:border-gray-300'}"
+                            type="button"
+                            role="tab"
+                            aria-selected={activeTab === TabMode.permissions_explorer}
+                            onclick={() => activeTab = TabMode.permissions_explorer}
+                    >
+                        <div class="flex items-center gap-2">
+                            <ShareNodesSolid size="md" />
+                            <p>Permission explorer</p>
+                        </div>
+                    </button>
+                </li>
+            {/if}
             <li role="presentation">
                 <button
                     class="inline-flex items-center p-4 border-b-2 rounded-t-lg {activeTab === TabMode.history ? 'text-blue-600 border-blue-600' : 'border-transparent hover:text-gray-600 hover:border-gray-300'}"
@@ -685,6 +722,15 @@
                          {refreshEntry}
             />
         </div>
+
+
+        <div class={activeTab === TabMode.roles_explorer ? '' : 'hidden'} role="tabpanel">
+            <RolesExplorer roles={jeContent.json.roles} />
+        </div>
+        <div class={activeTab === TabMode.permissions_explorer ? '' : 'hidden'} role="tabpanel">
+            <PermissionsExplorer permissions={jeContent.json.permissions} />
+        </div>
+
 
         <div class={activeTab === TabMode.history ? '' : 'hidden'} role="tabpanel">
             {#key coinTriggerRefresh}
