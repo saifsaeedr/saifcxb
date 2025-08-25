@@ -31,6 +31,11 @@
                 if (endDate) {
                     query.to_date = endDate;
                 }
+            } else {
+                query.limit = 1_000_000;
+                delete query.from_date;
+                delete query.to_date;
+
             }
 
             const data = await Dmart.csv(query);
