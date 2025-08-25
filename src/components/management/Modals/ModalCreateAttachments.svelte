@@ -413,7 +413,7 @@
                     {#if contentType === ContentType.image}
                         <div>
                             <Label for="imageFile">Image File</Label>
-                            <Fileupload id="imageFile" type="file" accept="image/png, image/jpeg" clearable bind:files={payloadFiles} />
+                            <Fileupload id="imageFile" type="file" accept="image/png, image/jpeg, image/webp" clearable bind:files={payloadFiles} />
                         </div>
                     {:else if contentType === ContentType.pdf}
                         <div>
