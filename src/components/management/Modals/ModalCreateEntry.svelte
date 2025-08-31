@@ -18,7 +18,7 @@
     import MetaPermissionForm from "@/components/management/forms/MetaPermissionForm.svelte";
     import {Level, showToast} from "@/utils/toast";
     import {checkAccess} from "@/utils/checkAccess";
-    import PayloadFrom from "@/components/management/forms/PayloadFrom.svelte";
+    import PayloadForm from "@/components/management/forms/PayloadForm.svelte";
     import {removeEmpty} from "@/utils/compare";
 
     let {
@@ -326,7 +326,7 @@
             <MetaPermissionForm bind:formData={metaContent} bind:validateFn={validateRTForm} />
         {/if}
 
-        <PayloadFrom
+        <PayloadForm
             bind:selectedResourceType={selectedResourceType}
             bind:selectedSchema={selectedSchema}
             bind:selectedWorkflow={selectedWorkflow}

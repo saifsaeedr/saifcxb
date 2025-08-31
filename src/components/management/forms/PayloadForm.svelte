@@ -301,11 +301,6 @@
             {:else}
                 <WorkflowForm bind:content={content} />
             {/if}
-        {:else if isCreate && selectedInputMode === InputMode.json}
-            <JSONEditor
-                onRenderMenu={handleRenderMenu}
-                mode={Mode.text}
-                bind:content={content} />
         {/if}
     {/if}
 
@@ -333,7 +328,7 @@
         <textarea class="w-full h-full my-2" bind:value={content} />
     {:else}
         <div class="my-2">
-            {#if resourcesWithFormAndJson.includes(selectedResourceType) || subpath === "workflows"}
+            {#if resourcesWithFormAndJson.includes(selectedResourceType)}
                 {#if selectedInputMode === InputMode.form}
                     {#if selectedSchemaContent}
                         {#if isCreate}

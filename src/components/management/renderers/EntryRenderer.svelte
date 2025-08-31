@@ -1,10 +1,9 @@
 <script lang="ts">
     import ListView from "@/components/management/ListView.svelte";
-    import {Dmart, QueryType, RequestType, ResourceType, type ResponseEntry} from "@edraj/tsdmart";
+    import {Dmart, RequestType, ResourceType, type ResponseEntry} from "@edraj/tsdmart";
     import {checkAccess} from "@/utils/checkAccess";
     import {
         ClockOutline,
-        ShareNodesSolid,
         DrawSquareSolid,
         EditOutline,
         EyeSolid,
@@ -13,6 +12,7 @@
         PaperClipOutline,
         RectangleListOutline,
         RefreshOutline,
+        ShareNodesSolid,
         TrashBinOutline,
         TrashBinSolid,
     } from "flowbite-svelte-icons";
@@ -39,11 +39,12 @@
     import {searchListView} from "@/stores/management/triggers";
     import {isDeepEqual} from "@/utils/compare";
     import {user} from "@/stores/user";
-    import PayloadFrom from "@/components/management/forms/PayloadFrom.svelte";
+    import PayloadForm from "@/components/management/forms/PayloadForm.svelte";
     import {getParentPath} from "@/utils/helpers";
     import {getChildren} from "@/lib/dmart_services";
     import RolesExplorer from "@/components/management/renderers/RolesExplorer.svelte";
     import PermissionsExplorer from "@/components/management/renderers/PermissionsExplorer.svelte";
+
     $goto
 
 
@@ -169,11 +170,15 @@
             };
         }
 
+        if(resource_type === ResourceType.user && content.password.startsWith("$argon2id")){
+            delete content.password;
+        }
+
         try {
             errorMessage = null;
             await Dmart.request({
                 space_name: space_name,
-                request_type: RequestType.replace,
+                request_type: resource_type === ResourceType.user ? RequestType.update : RequestType.replace,
                 records: [{
                     resource_type: resource_type,
                     shortname: shortname,
@@ -641,14 +646,14 @@
                     {:else if resource_type === ResourceType.role}
                         <MetaRoleForm bind:formData={jeContent.json} bind:validateFn={validateRTForm} />
                     {:else if resource_type === ResourceType.permission}
-                        <MetaPermissionForm bind:formData={jeContent.json} bind:validateFn={validateRTForm} />
+                        <MetaPermissionForm bind:formData={jeContent.json} bind:validateFn={validateRTForm} readOnly={false} />
                     {:else if resource_type === ResourceType.ticket}
                         <MetaTicketForm {space_name} meta={jeContent.json} bind:formData={ticketData} {progressTicket} />
                     {/if}
                     {#if jeContent?.json?.payload?.body}
                         <Card class="p-4 max-w-4xl mx-auto my-2">
                             <h1 class="text-2xl font-bold mb-4">Payload</h1>
-                            <PayloadFrom
+                            <PayloadForm
                                 isCreate={false}
                                 bind:selectedResourceType={resource_type}
                                 selectedSchema={schemaShortname}
@@ -723,13 +728,17 @@
             />
         </div>
 
+        {#if activeTab === TabMode.roles_explorer}
+            <div class={activeTab === TabMode.roles_explorer ? '' : 'hidden'} role="tabpanel">
+                <RolesExplorer roles={jeContent.json.roles} />
+            </div>
+        {/if}
 
-        <div class={activeTab === TabMode.roles_explorer ? '' : 'hidden'} role="tabpanel">
-            <RolesExplorer roles={jeContent.json.roles} />
-        </div>
-        <div class={activeTab === TabMode.permissions_explorer ? '' : 'hidden'} role="tabpanel">
-            <PermissionsExplorer permissions={jeContent.json.permissions} />
-        </div>
+        {#if activeTab === TabMode.permissions_explorer}
+            <div class={activeTab === TabMode.permissions_explorer ? '' : 'hidden'} role="tabpanel">
+                <PermissionsExplorer permissions={jeContent.json.permissions} />
+            </div>
+        {/if}
 
 
         <div class={activeTab === TabMode.history ? '' : 'hidden'} role="tabpanel">
