@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { Button, Card, Checkbox, Input, Label, Select,  Accordion, AccordionItem } from "flowbite-svelte";
-    import { transformFormToJson, transformJsonToForm } from "@/utils/editors/schemaEditorUtils";
+    import {Accordion, AccordionItem, Button, Card, Checkbox, Input, Label, Select} from "flowbite-svelte";
+    import {transformFormToJson, transformJsonToForm} from "@/utils/editors/schemaEditorUtils";
 
 
     let {

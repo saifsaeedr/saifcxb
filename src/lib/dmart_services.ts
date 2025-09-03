@@ -1,11 +1,4 @@
-import {
-    type ApiQueryResponse,
-    type QueryRequest,
-    SortyType,
-    Dmart,
-    QueryType,
-    ResourceType,
-} from "@edraj/tsdmart";
+import {type ApiQueryResponse, Dmart, type QueryRequest, QueryType, ResourceType, SortyType,} from "@edraj/tsdmart";
 import {spaces} from "@/stores/management/spaces";
 import {Level, showToast} from "@/utils/toast";
 

@@ -1,13 +1,6 @@
 <script lang="ts">
-    import {
-        ListPlaceholder,
-        SidebarItem
-    } from "flowbite-svelte";
-    import {
-        ChevronDownOutline,
-        ChevronRightOutline,
-        FolderOutline
-    } from "flowbite-svelte-icons";
+    import {ListPlaceholder, SidebarItem} from "flowbite-svelte";
+    import {ChevronDownOutline, ChevronRightOutline, FolderOutline} from "flowbite-svelte-icons";
     import SpacesSubpathItemsSidebar from "./SpacesSubpathItemsSidebar.svelte";
     import {activeRoute} from "@roxi/routify";
     import {untrack} from "svelte";

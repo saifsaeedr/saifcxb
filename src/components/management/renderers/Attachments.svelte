@@ -1,35 +1,33 @@
 <script lang="ts">
-  import {
-    Dmart,
-    ContentType,
-    RequestType,
-    ResourceType,
-  } from "@edraj/tsdmart";
-  import { Level, showToast } from "@/utils/toast";
-  import {
-    Button,
-    Card,
-    Dropdown,
-    DropdownItem,
-    Modal,
-    Badge,
-    CardPlaceholder,
-  } from "flowbite-svelte";
-  import { JSONEditor, Mode } from "svelte-jsoneditor";
-  import { AxiosError } from "axios";
-  import {
-    DotsHorizontalOutline, EyeSolid, EyeOutline, PenSolid, TrashBinSolid,
-    FileImageOutline, FileCsvOutline,FileOutline, ListOutline, FileLinesOutline,
-    UploadOutline, FileLinesSolid, FileVideoSolid, FileMusicSolid
-  } from "flowbite-svelte-icons";
-  import ModalViewAttachments from "@/components/management/Modals/ModalViewAttachments.svelte";
-  import {getFileExtension} from "@/utils/getFileExtension";
-  import ModalCreateAttachments from "@/components/management/Modals/ModalCreateAttachments.svelte";
-  import {currentEntry} from "@/stores/global";
-  import {untrack} from "svelte";
+    import {ContentType, Dmart, RequestType, ResourceType,} from "@edraj/tsdmart";
+    import {Level, showToast} from "@/utils/toast";
+    import {Badge, Button, Card, CardPlaceholder, Dropdown, DropdownItem, Modal,} from "flowbite-svelte";
+    import {JSONEditor, Mode} from "svelte-jsoneditor";
+    import {AxiosError} from "axios";
+    import {
+        DotsHorizontalOutline,
+        EyeOutline,
+        EyeSolid,
+        FileCsvOutline,
+        FileImageOutline,
+        FileLinesOutline,
+        FileLinesSolid,
+        FileMusicSolid,
+        FileOutline,
+        FileVideoSolid,
+        ListOutline,
+        PenSolid,
+        TrashBinSolid,
+        UploadOutline
+    } from "flowbite-svelte-icons";
+    import ModalViewAttachments from "@/components/management/Modals/ModalViewAttachments.svelte";
+    import {getFileExtension} from "@/utils/getFileExtension";
+    import ModalCreateAttachments from "@/components/management/Modals/ModalCreateAttachments.svelte";
+    import {currentEntry} from "@/stores/global";
+    import {untrack} from "svelte";
 
 
-  let {
+    let {
     attachments = [],
     resource_type,
     space_name,

@@ -1,21 +1,11 @@
 <script lang="ts">
-    import {
-        Button,
-        ListPlaceholder,
-        Modal,
-        Sidebar,
-        SidebarGroup,
-        SidebarItem,
-        Spinner,
-    } from "flowbite-svelte";
-    import {
-        CodeForkSolid,
-    } from "flowbite-svelte-icons";
+    import {Button, ListPlaceholder, Modal, Sidebar, SidebarGroup, SidebarItem, Spinner,} from "flowbite-svelte";
+    import {CodeForkSolid,} from "flowbite-svelte-icons";
     import {JSONEditor, Mode} from "svelte-jsoneditor";
     import Prism from "@/components/Prism.svelte";
     import {Dmart, RequestType, ResourceType} from "@edraj/tsdmart";
     import {Level, showToast} from "@/utils/toast";
-    import {getSpaces, getChildren} from "@/lib/dmart_services";
+    import {getChildren, getSpaces} from "@/lib/dmart_services";
     import {jsonEditorContentParser} from "@/utils/jsonEditor";
     import SpacesSubpathItemsSidebar from "./SpacesSubpathItemsSidebar.svelte";
     import {params} from "@roxi/routify";

@@ -3,22 +3,11 @@
     import {onMount} from "svelte";
     import downloadFile from "@/utils/downloadFile";
     import {Level, showToast} from "@/utils/toast";
-    import {Dmart, type QueryRequest, QueryType} from "@edraj/tsdmart";
+    import {Dmart, type QueryRequest, QueryType, ResourceType} from "@edraj/tsdmart";
     import {getChildren} from "@/lib/dmart_services";
-    import {
-        Card,
-        Label,
-        Input,
-        Button,
-        Select,
-        Checkbox
-    } from 'flowbite-svelte';
-    import {
-        FilterSolid,
-        FilterOutline
-    } from 'flowbite-svelte-icons';
+    import {Button, Card, Checkbox, Input, Label, Select} from 'flowbite-svelte';
+    import {FilterOutline, FilterSolid} from 'flowbite-svelte-icons';
     import Aggregation from "@/components/management/tools/Aggregation.svelte";
-    import { ResourceType } from "@edraj/tsdmart";
     import Prism from "@/components/Prism.svelte";
 
     let spaces = $state([]);

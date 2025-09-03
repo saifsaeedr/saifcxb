@@ -1,10 +1,7 @@
 <script lang="ts">
     import {Dmart} from "@edraj/tsdmart";
     import Table2Cols from "@/components/management/Table2Cols.svelte";
-    import {
-        UserSettingsOutline,
-        InfoCircleOutline
-    } from "flowbite-svelte-icons";
+    import {InfoCircleOutline, UserSettingsOutline} from "flowbite-svelte-icons";
     import {onMount} from "svelte";
 
     enum TabMode {

@@ -1,7 +1,19 @@
 <script lang="ts">
-    import {Modal, Alert, Accordion, AccordionItem, Button, Card, Checkbox, Input, Label, Textarea} from 'flowbite-svelte';
+    import {
+        Accordion,
+        AccordionItem,
+        Alert,
+        Button,
+        Card,
+        Checkbox,
+        Input,
+        Label,
+        Modal,
+        Textarea
+    } from 'flowbite-svelte';
     import {goto, params} from "@roxi/routify";
     import {Dmart, RequestType, ResourceType} from "@edraj/tsdmart";
+
     $goto
 
     let {

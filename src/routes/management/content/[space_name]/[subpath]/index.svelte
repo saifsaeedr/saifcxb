@@ -1,8 +1,8 @@
 <script lang="ts">
-    import { params } from "@roxi/routify";
-    import { Dmart, ResourceType } from "@edraj/tsdmart";
+    import {params} from "@roxi/routify";
+    import {Dmart, ResourceType} from "@edraj/tsdmart";
     import EntryRenderer from "@/components/management/renderers/EntryRenderer.svelte";
-    import {ListPlaceholder,Alert} from "flowbite-svelte";
+    import {Alert, ListPlaceholder} from "flowbite-svelte";
 
     let _parent_subpath = $derived($params.subpath.split("-"))
     let parent_subpath: string = $derived(

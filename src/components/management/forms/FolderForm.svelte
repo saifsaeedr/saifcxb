@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { createEventDispatcher } from "svelte";
-    import { Button, Card, Checkbox, Input, Label, Select, } from "flowbite-svelte";
-    import {Dmart,ResourceType, QueryType} from "@edraj/tsdmart";
+    import {createEventDispatcher} from "svelte";
+    import {Button, Card, Checkbox, Input, Label, Select,} from "flowbite-svelte";
+    import {Dmart, QueryType, ResourceType} from "@edraj/tsdmart";
 
     const dispatch = createEventDispatcher();
 

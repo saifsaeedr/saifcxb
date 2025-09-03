@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { params } from "@roxi/routify";
-  import { Dmart, ResourceType } from "@edraj/tsdmart";
-  import EntryRenderer from "@/components/management/renderers/EntryRenderer.svelte";
-  import {TextPlaceholder} from "flowbite-svelte";
+    import {params} from "@roxi/routify";
+    import {Dmart, ResourceType} from "@edraj/tsdmart";
+    import EntryRenderer from "@/components/management/renderers/EntryRenderer.svelte";
+    import {TextPlaceholder} from "flowbite-svelte";
 </script>
 
 {#if $params.space_name && $params.subpath && $params.shortname}

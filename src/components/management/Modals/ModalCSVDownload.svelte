@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Button, Label, Modal, Input, Checkbox } from "flowbite-svelte";
+    import {Button, Checkbox, Input, Label, Modal} from "flowbite-svelte";
     import {Dmart} from "@edraj/tsdmart";
     import downloadFile from "@/utils/downloadFile";
     import {Level, showToast} from "@/utils/toast";

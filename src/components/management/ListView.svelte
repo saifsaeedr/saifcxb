@@ -1,34 +1,35 @@
 <script lang="ts">
-  import {_} from "@/i18n";
-  import {Engine, functionCreateDatatable, Pagination, RowsPerPage, Sort,} from "svelte-datatables-net";
-  import {Dmart, QueryType, SortyType} from "@edraj/tsdmart";
-  import cols from "@/utils/jsons/list_cols.json";
-  import {searchListView} from "@/stores/management/triggers";
-  import Prism from "@/components/Prism.svelte";
-  import {goto, params, url} from "@roxi/routify";
-  import {fade} from "svelte/transition";
-  import {isDeepEqual} from "@/utils/compare";
-  import {folderRenderingColsToListCols} from "@/utils/columnsUtils";
-  import {
-    Button,
-    Checkbox,
-    Modal,
-    Table,
-    TableBodyRow,
-    TableBody,
-    TableBodyCell,
-    TableHead,
-    TableHeadCell,
-    ListPlaceholder,
-  } from "flowbite-svelte";
-  import {bulkBucket} from "@/stores/management/bulk_bucket";
-  import {spaces} from "@/stores/management/spaces";
-  import {getSpaces} from "@/lib/dmart_services";
-  import {Level, showToast} from "@/utils/toast";
-  import ListViewActionBar from "@/components/management/ListViewActionBar.svelte";
-  import {currentListView} from "@/stores/global";
-  import {untrack} from "svelte";
-  $goto
+    import {_} from "@/i18n";
+    import {Engine, functionCreateDatatable, Pagination, RowsPerPage, Sort,} from "svelte-datatables-net";
+    import {Dmart, QueryType, SortyType} from "@edraj/tsdmart";
+    import cols from "@/utils/jsons/list_cols.json";
+    import {searchListView} from "@/stores/management/triggers";
+    import Prism from "@/components/Prism.svelte";
+    import {goto, params} from "@roxi/routify";
+    import {fade} from "svelte/transition";
+    import {isDeepEqual} from "@/utils/compare";
+    import {folderRenderingColsToListCols} from "@/utils/columnsUtils";
+    import {
+        Button,
+        Checkbox,
+        ListPlaceholder,
+        Modal,
+        Table,
+        TableBody,
+        TableBodyCell,
+        TableBodyRow,
+        TableHead,
+        TableHeadCell,
+    } from "flowbite-svelte";
+    import {bulkBucket} from "@/stores/management/bulk_bucket";
+    import {spaces} from "@/stores/management/spaces";
+    import {getSpaces} from "@/lib/dmart_services";
+    import {Level, showToast} from "@/utils/toast";
+    import ListViewActionBar from "@/components/management/ListViewActionBar.svelte";
+    import {currentListView} from "@/stores/global";
+    import {untrack} from "svelte";
+
+    $goto
 
   $bulkBucket = [];
 

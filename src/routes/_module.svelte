@@ -1,5 +1,5 @@
 <script>
-import HomeHeader from "@/components/HomeHeader.svelte";
+    import HomeHeader from "@/components/HomeHeader.svelte";
 </script>
 
 <HomeHeader />

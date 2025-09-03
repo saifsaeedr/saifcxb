@@ -1,10 +1,6 @@
 <script>
-    import {
-        Table,
-        Button,
-        Input,
-    } from 'flowbite-svelte';
-    import { TrashBinSolid } from 'flowbite-svelte-icons';
+    import {Button, Input, Table,} from 'flowbite-svelte';
+    import {TrashBinSolid} from 'flowbite-svelte-icons';
 
     export let entries = [];
 

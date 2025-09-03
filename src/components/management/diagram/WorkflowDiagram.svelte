@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { encode } from "plantuml-encoder";
-  import {jsonTOplantUML} from "@/utils/renderer/workflowRendererUtils";
+    import {encode} from "plantuml-encoder";
+    import {jsonTOplantUML} from "@/utils/renderer/workflowRendererUtils";
 
-  let { shortname, workflowContent } : {
+    let { shortname, workflowContent } : {
     shortname: string,
     workflowContent: string
   } = $props();

@@ -1,10 +1,6 @@
 <script lang="ts">
-  import {
-    Table,
-    Button,
-    Input, Card,
-  } from 'flowbite-svelte';
-    import {TrashBinSolid,PlusOutline} from 'flowbite-svelte-icons';
+    import {Button, Card, Input, Table,} from 'flowbite-svelte';
+    import {PlusOutline, TrashBinSolid} from 'flowbite-svelte-icons';
 
     let {
       entries = $bindable(),

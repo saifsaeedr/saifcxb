@@ -1,7 +1,7 @@
-import {type Writable, writable } from "svelte/store";
+import {type Writable, writable} from "svelte/store";
 import {Dmart} from "@edraj/tsdmart";
-import { authToken } from "@/stores/auth";
-import { getLocaleFromNavigator } from "svelte-i18n";
+import {authToken} from "@/stores/auth";
+import {getLocaleFromNavigator} from "svelte-i18n";
 
 enum Locale {
   ar = "ar",

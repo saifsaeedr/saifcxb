@@ -1,9 +1,9 @@
 <script lang="ts">
-  import {ContentType, ResourceType} from "@edraj/tsdmart";
-  import {marked} from "marked";
-  import Prism from "@/components/Prism.svelte";
+    import {ResourceType} from "@edraj/tsdmart";
+    import {marked} from "marked";
+    import Prism from "@/components/Prism.svelte";
 
-  export let attributes: any = {};
+    export let attributes: any = {};
   export let resource_type: ResourceType;
   export let url: string;
   export let displayname: string = undefined;

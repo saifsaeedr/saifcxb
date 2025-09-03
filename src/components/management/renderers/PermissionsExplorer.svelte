@@ -4,6 +4,7 @@
     import {ResourceType} from "@edraj/tsdmart/dmart.model";
     import MetaPermissionForm from "@/components/management/forms/MetaPermissionForm.svelte";
     import {goto} from "@roxi/routify";
+
     $goto
 
     const {permissions} = $props();

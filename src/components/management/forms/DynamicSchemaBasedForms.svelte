@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { Card, Label, Input, Checkbox, Button, Select, Textarea, Accordion, AccordionItem } from "flowbite-svelte";
-    import { onMount } from "svelte";
+    import {Accordion, AccordionItem, Button, Card, Checkbox, Input, Label, Select, Textarea} from "flowbite-svelte";
+    import {onMount} from "svelte";
 
     let {
         content = $bindable({}),

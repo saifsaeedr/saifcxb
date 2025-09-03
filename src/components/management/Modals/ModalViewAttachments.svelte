@@ -1,5 +1,5 @@
 <script lang="ts">
-    import {Button, Modal} from "flowbite-svelte";
+    import {Modal} from "flowbite-svelte";
     import Media from "@/components/management/renderers/Media.svelte";
     import {Dmart, ResourceType} from "@edraj/tsdmart";
     import {getFileExtension} from "@/utils/getFileExtension";

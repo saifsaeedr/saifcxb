@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { Card, Tabs, TabItem, Button } from "flowbite-svelte";
-  import { createEventDispatcher } from "svelte";
-  import { marked } from "marked";
-  import { mangle } from "marked-mangle";
-  import { gfmHeadingId } from "marked-gfm-heading-id";
+    import {Button, Card, TabItem, Tabs} from "flowbite-svelte";
+    import {createEventDispatcher} from "svelte";
+    import {marked} from "marked";
+    import {mangle} from "marked-mangle";
+    import {gfmHeadingId} from "marked-gfm-heading-id";
 
-  const dispatch = createEventDispatcher();
+    const dispatch = createEventDispatcher();
   marked.use(mangle());
   marked.use(gfmHeadingId({
     prefix: "my-prefix-",

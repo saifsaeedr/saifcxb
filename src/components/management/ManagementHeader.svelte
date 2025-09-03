@@ -1,19 +1,12 @@
 <script lang="ts">
-    import {
-        Avatar,
-        Button,
-        Dropdown,DropdownItem,DropdownDivider,
-    } from 'flowbite-svelte';
-    import {
-        FolderSolid,
-        UserSettingsSolid,
-        UserSolid,OpenDoorOutline
-    } from 'flowbite-svelte-icons';
+    import {Avatar, Button, Dropdown, DropdownDivider, DropdownItem,} from 'flowbite-svelte';
+    import {FolderSolid, OpenDoorOutline, UserSettingsSolid, UserSolid} from 'flowbite-svelte-icons';
     import {activeRoute, goto,} from '@roxi/routify';
-    $goto
     import {signout, user} from "@/stores/user";
     import {getAvatar} from "@/lib/dmart_services";
-    import {switchLocale, locale} from "@/i18n";
+    import {locale, switchLocale} from "@/i18n";
+
+    $goto
 
     function setLanguage(lang: string) {
         switchLocale(lang);

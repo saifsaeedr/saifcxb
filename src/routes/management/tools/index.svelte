@@ -1,11 +1,8 @@
 <script>
-    import { Card } from 'flowbite-svelte';
-    import {
-        InfoCircleOutline,
-        CalendarMonthOutline,
-        SearchOutline
-    } from 'flowbite-svelte-icons';
+    import {Card} from 'flowbite-svelte';
+    import {CalendarMonthOutline, InfoCircleOutline, SearchOutline} from 'flowbite-svelte-icons';
     import {goto} from "@roxi/routify";
+
     $goto
 </script>
 

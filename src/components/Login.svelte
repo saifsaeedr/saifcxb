@@ -1,18 +1,10 @@
 <script lang="ts">
-  import {
-    Label,
-    Input,
-    Button,
-    Heading,
-    ButtonGroup,
-    InputAddon,
-    Spinner,
-  } from "flowbite-svelte";
-  import { EyeSolid, EyeSlashSolid } from 'flowbite-svelte-icons';
-  import { signin } from "@/stores/user";
-  import { _ } from "@/i18n";
+    import {Button, ButtonGroup, Heading, Input, InputAddon, Label, Spinner,} from "flowbite-svelte";
+    import {EyeSlashSolid, EyeSolid} from 'flowbite-svelte-icons';
+    import {signin} from "@/stores/user";
+    import {_} from "@/i18n";
 
-  let username: string;
+    let username: string;
   let password: string;
   let errorMessage: string = $state(null);
   let showPassword: boolean = $state(false);

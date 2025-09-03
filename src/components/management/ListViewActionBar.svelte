@@ -1,22 +1,28 @@
 <script lang="ts">
-import {
-    FileCirclePlusOutline,UploadOutline, DownloadOutline,TrashBinOutline,SearchOutline,ClockArrowOutline,
-    CloseOutline
-} from "flowbite-svelte-icons";
-import {Button, Input, ButtonGroup, InputAddon, Modal} from "flowbite-svelte";
-import ModalCreateEntry from "@/components/management/Modals/ModalCreateEntry.svelte";
-import ModalCSVUpload from "@/components/management/Modals/ModalCSVUpload.svelte";
-import ModalCSVDownload from "@/components/management/Modals/ModalCSVDownload.svelte";
-import {onMount} from "svelte";
-import {checkAccess} from "@/utils/checkAccess";
-import {currentEntry, currentListView, subpathInManagementNoAction} from "@/stores/global";
-import {bulkBucket} from "@/stores/management/bulk_bucket";
-import {Dmart,RequestType,ResourceType} from "@edraj/tsdmart";
-import {Level, showToast} from "@/utils/toast";
-import {searchListView} from "@/stores/management/triggers";
-import {user} from "@/stores/user";
-import {goto,params} from "@roxi/routify";
-$goto
+    import {
+        ClockArrowOutline,
+        CloseOutline,
+        DownloadOutline,
+        FileCirclePlusOutline,
+        SearchOutline,
+        TrashBinOutline,
+        UploadOutline
+    } from "flowbite-svelte-icons";
+    import {Button, ButtonGroup, Input, InputAddon, Modal} from "flowbite-svelte";
+    import ModalCreateEntry from "@/components/management/Modals/ModalCreateEntry.svelte";
+    import ModalCSVUpload from "@/components/management/Modals/ModalCSVUpload.svelte";
+    import ModalCSVDownload from "@/components/management/Modals/ModalCSVDownload.svelte";
+    import {onMount} from "svelte";
+    import {checkAccess} from "@/utils/checkAccess";
+    import {currentEntry, currentListView, subpathInManagementNoAction} from "@/stores/global";
+    import {bulkBucket} from "@/stores/management/bulk_bucket";
+    import {Dmart, RequestType, ResourceType} from "@edraj/tsdmart";
+    import {Level, showToast} from "@/utils/toast";
+    import {searchListView} from "@/stores/management/triggers";
+    import {user} from "@/stores/user";
+    import {goto, params} from "@roxi/routify";
+
+    $goto
 let {space_name,subpath}:{space_name:string,subpath:string} = $props();
 
 let canCreate = $state(false);

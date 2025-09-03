@@ -1,16 +1,8 @@
 <script lang="ts">
-  import { 
-    Label, 
-    Input, 
-    Button, 
-    Select 
-  } from 'flowbite-svelte';
-  import { 
-    PlusOutline, 
-    MinusOutline 
-  } from 'flowbite-svelte-icons';
+    import {Button, Input, Label, Select} from 'flowbite-svelte';
+    import {MinusOutline, PlusOutline} from 'flowbite-svelte-icons';
 
-  let { aggregation_data = $bindable({}) } : {aggregation_data: object} = $props();
+    let { aggregation_data = $bindable({}) } : {aggregation_data: object} = $props();
 
   let currentSection = $state("load"); // Default to "load" section
 

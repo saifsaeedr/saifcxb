@@ -1,4 +1,5 @@
-import { writable } from "svelte/store";
+import {writable} from "svelte/store";
+
 let refresh = writable<boolean>(false);
 
 // A simple refresh store (variable) that is based on a toggeling boolean

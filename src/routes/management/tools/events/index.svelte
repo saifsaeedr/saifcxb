@@ -1,7 +1,8 @@
 <script>
-    import { spaces } from "@/stores/management/spaces";
-    import { Card } from "flowbite-svelte";
+    import {spaces} from "@/stores/management/spaces";
+    import {Card} from "flowbite-svelte";
     import {goto} from "@roxi/routify";
+
     $goto
 
 

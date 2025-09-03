@@ -1,10 +1,11 @@
 <script lang="ts">
-  import pkg from "prismjs";
-  const {highlight, languages} = pkg;
-  import "prismjs/components/prism-json";
-  import "prismjs/components/prism-bash";
+    import pkg from "prismjs";
+    import "prismjs/components/prism-json";
+    import "prismjs/components/prism-bash";
 
-  let {language = "json", code = $bindable()} : {language?: string | null, code: object | string} = $props();
+    const {highlight, languages} = pkg;
+
+    let {language = "json", code = $bindable()} : {language?: string | null, code: object | string} = $props();
 
   let formatted: string = $state("{}");
   $effect(() => {

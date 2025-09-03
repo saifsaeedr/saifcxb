@@ -1,10 +1,5 @@
 <script lang="ts">
-    import {
-        Card,
-        Input,
-        Label,
-        Badge
-    } from 'flowbite-svelte';
+    import {Badge, Card, Input, Label} from 'flowbite-svelte';
     import {SearchOutline} from 'flowbite-svelte-icons';
     import {onMount} from 'svelte';
     import {Dmart, QueryType} from '@edraj/tsdmart';

@@ -1,7 +1,7 @@
 <script lang="ts">
-import {schemaVisualizationEncoder} from "@/utils/plantUML.js";
+    import {schemaVisualizationEncoder} from "@/utils/plantUML.js";
 
-export let shortname: string;
+    export let shortname: string;
 export let properties: any;
 
 </script>

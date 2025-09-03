@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { Card, Select, Input, Label, TextPlaceholder, Button, Alert } from "flowbite-svelte";
-    import { Dmart, ResourceType } from "@edraj/tsdmart";
+    import {Alert, Button, Card, Input, Label, Select, TextPlaceholder} from "flowbite-svelte";
+    import {Dmart, ResourceType} from "@edraj/tsdmart";
 
     let {
         space_name,

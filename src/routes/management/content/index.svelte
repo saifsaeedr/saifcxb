@@ -1,7 +1,7 @@
 <script>
-    import { spaces } from "@/stores/management/spaces";
-    import { Modal, Card, Dropdown, DropdownItem, Button, Spinner } from "flowbite-svelte";
-    import { DotsHorizontalOutline, EyeSolid, PenSolid, TrashBinSolid, PlusOutline } from "flowbite-svelte-icons";
+    import {spaces} from "@/stores/management/spaces";
+    import {Button, Card, Dropdown, DropdownItem, Modal, Spinner} from "flowbite-svelte";
+    import {DotsHorizontalOutline, EyeSolid, PenSolid, PlusOutline, TrashBinSolid} from "flowbite-svelte-icons";
     import {JSONEditor, Mode} from "svelte-jsoneditor";
     import {jsonEditorContentParser} from "@/utils/jsonEditor";
     import {getSpaces} from "@/lib/dmart_services";
@@ -11,6 +11,7 @@
     import {goto} from "@roxi/routify";
     import MetaForm from "@/components/management/forms/MetaForm.svelte";
     import {removeEmpty} from "@/utils/compare.js";
+
     $goto
 
     let viewMetaModal = $state(false);

@@ -8,12 +8,7 @@
     import MetaForm from "@/components/management/forms/MetaForm.svelte";
     import MetaUserForm from "@/components/management/forms/MetaUserForm.svelte";
     import {jsonEditorContentParser} from "@/utils/jsonEditor";
-    import {
-        currentEntry,
-        currentListView,
-        InputMode,
-        resourcesWithFormAndJson,
-    } from "@/stores/global";
+    import {currentEntry, currentListView, InputMode, resourcesWithFormAndJson,} from "@/stores/global";
     import MetaRoleForm from "@/components/management/forms/MetaRoleForm.svelte";
     import MetaPermissionForm from "@/components/management/forms/MetaPermissionForm.svelte";
     import {Level, showToast} from "@/utils/toast";

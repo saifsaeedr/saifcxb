@@ -1,4 +1,4 @@
-import { toast } from "@zerodevx/svelte-toast";
+import {toast} from "@zerodevx/svelte-toast";
 
 export enum Level {
   info = "info",

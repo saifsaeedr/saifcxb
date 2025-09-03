@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { Table, TableBodyRow, TableBody, TableBodyCell, TableHead,  TableHeadCell } from "flowbite-svelte";
-  export let entry = {};
+    import {Table, TableBody, TableBodyCell, TableBodyRow, TableHead, TableHeadCell} from "flowbite-svelte";
+
+    export let entry = {};
 
   function renderNestedObject(obj: any) {
       let str = "<ul class='mx-5'>";

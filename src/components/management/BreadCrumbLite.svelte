@@ -1,10 +1,11 @@
 <script lang="ts">
-    import { ResourceType } from "@edraj/tsdmart";
-    import { goto } from "@roxi/routify";
-    $goto
-    import { onMount } from "svelte";
+    import {ResourceType} from "@edraj/tsdmart";
+    import {goto} from "@roxi/routify";
+    import {onMount} from "svelte";
     import {Breadcrumb, BreadcrumbItem} from "flowbite-svelte";
     import {ChevronDoubleRightOutline, CodeForkSolid} from "flowbite-svelte-icons";
+
+    $goto
 
     let {
         space_name,

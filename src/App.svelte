@@ -1,10 +1,10 @@
 <script module lang="ts">
-  import { Router, createRouter } from "@roxi/routify";
-  import routes from "../.routify/routes.default";
-  import {SvelteToast, type SvelteToastOptions} from "@zerodevx/svelte-toast";
-  import './app.css'
+    import {createRouter, Router} from "@roxi/routify";
+    import routes from "../.routify/routes.default";
+    import {SvelteToast, type SvelteToastOptions} from "@zerodevx/svelte-toast";
+    import './app.css'
 
-  const prefix='cxb'; // ""
+    const prefix='cxb'; // ""
 
   const options: SvelteToastOptions = {
     duration: 2500, // duration of progress bar tween to the `next` value

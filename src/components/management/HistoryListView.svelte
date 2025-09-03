@@ -1,10 +1,10 @@
 <script lang="ts">
-  import {Dmart, QueryType, SortyType} from "@edraj/tsdmart";
-  import {ListPlaceholder, Modal, Table} from "flowbite-svelte";
-  import {onMount} from "svelte";
-  import Prism from "../Prism.svelte";
+    import {Dmart, QueryType, SortyType} from "@edraj/tsdmart";
+    import {ListPlaceholder, Modal, Table} from "flowbite-svelte";
+    import {onMount} from "svelte";
+    import Prism from "../Prism.svelte";
 
-  let { space_name, subpath, shortname }: { space_name:string, subpath:string, shortname:string } = $props();
+    let { space_name, subpath, shortname }: { space_name:string, subpath:string, shortname:string } = $props();
 
   let records = $state([]);
   let loading = $state(true);

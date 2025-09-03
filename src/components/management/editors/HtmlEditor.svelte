@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { onMount, createEventDispatcher } from "svelte";
-    import { Editor, h, format } from 'typewriter-editor';
-    import { Card } from "flowbite-svelte";
+    import {createEventDispatcher, onMount} from "svelte";
+    import {Editor, format, h} from 'typewriter-editor';
+    import {Card} from "flowbite-svelte";
 
     const dispatch = createEventDispatcher();
 

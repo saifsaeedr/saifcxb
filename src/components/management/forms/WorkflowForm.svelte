@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { Input, Textarea, Button, Label, Card, Accordion, AccordionItem } from 'flowbite-svelte';
-    import { PlusOutline, TrashBinOutline } from 'flowbite-svelte-icons';
+    import {Accordion, AccordionItem, Button, Card, Input, Label} from 'flowbite-svelte';
+    import {PlusOutline, TrashBinOutline} from 'flowbite-svelte-icons';
 
     let {
         content = $bindable({}),

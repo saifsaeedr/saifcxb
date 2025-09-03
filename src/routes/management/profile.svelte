@@ -1,15 +1,6 @@
 <script lang="ts">
-    import { Dmart } from "@edraj/tsdmart";
-    import {
-        Card,
-        Avatar,
-        Badge,
-        Heading,
-        P,
-        List,
-        Li,
-        Hr
-    } from "flowbite-svelte";
+    import {Dmart} from "@edraj/tsdmart";
+    import {Avatar, Badge, Card, Heading, Hr, Li, List, P} from "flowbite-svelte";
     import {getAvatar} from "@/lib/dmart_services";
 
 

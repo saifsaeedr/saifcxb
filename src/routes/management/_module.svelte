@@ -1,6 +1,6 @@
 <!-- routify:meta reset -->
 <script>
-    import { goto } from '@roxi/routify';
+    import {goto} from '@roxi/routify';
     import {Dmart} from "@edraj/tsdmart";
     import {website} from "@/config";
     import axios from "axios";
@@ -12,6 +12,7 @@
     import {getSpaces} from "@/lib/dmart_services.js";
     import {onMount} from "svelte";
     import {user} from "@/stores/user.js";
+
     $goto
 
     const dmartAxios = axios.create({

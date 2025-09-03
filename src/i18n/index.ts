@@ -1,10 +1,11 @@
-import { addMessages, getLocaleFromNavigator, locale, init, _, time, date, number } from 'svelte-i18n';
-import { website } from "../config";
-import { derived } from 'svelte/store';
+import {_, addMessages, date, getLocaleFromNavigator, init, locale, number, time} from 'svelte-i18n';
+import {website} from "../config";
+import {derived} from 'svelte/store';
 
 // Add all ./xx.json localizations here
 import ar from './ar.json';
 import en from './en.json';
+
 addMessages('ar', ar);
 addMessages('en', en);
 let l17ns = { "ar": ar, "en": en };

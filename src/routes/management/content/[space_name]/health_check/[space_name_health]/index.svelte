@@ -1,15 +1,10 @@
 <script lang="ts">
-    import { goto, params } from "@roxi/routify";
-    $goto
-    import {
-        List,
-        ListgroupItem,
-        Modal,
-        Button,
-        ListPlaceholder,
-    } from "flowbite-svelte";
-    import { Dmart, ResourceType } from "@edraj/tsdmart";
+    import {goto, params} from "@roxi/routify";
+    import {Button, List, ListgroupItem, ListPlaceholder, Modal,} from "flowbite-svelte";
+    import {Dmart, ResourceType} from "@edraj/tsdmart";
     import BreadCrumbLite from "@/components/management/BreadCrumbLite.svelte";
+
+    $goto
 
     type ModalData = {
         subpath: string;
