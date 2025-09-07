@@ -26,22 +26,19 @@ export function transformFormToJson(obj: any) {
         }
     }
 
-    if (obj.type === "array" || obj.type === "array"){
+    if (obj.type === "array") {
         if (obj.items) {
-            if (Object.keys(obj?.items?.properties ?? []).length === 1) {
+            if (Object.keys(obj?.items?.properties ?? {}).length === 1) {
                 obj.items.type = obj.items.properties[Object.keys(obj.items.properties)[0]].type;
-                // Also set type for items
-                obj.items.type = obj.items.type;
             } else {
-                obj.items.type = "object";
-                obj.items.type = "object";
+                if(typeof obj.items !== "object"){
+                    obj.items = {
+                        type: "object"
+                    }
+                }
                 if (obj.items.additionalProperties === undefined) {
                     obj.items.additionalProperties = false;
                 }
-            }
-
-            if (obj.items.type) {
-                delete obj.items.type;
             }
         }
     }
@@ -49,11 +46,11 @@ export function transformFormToJson(obj: any) {
     return obj;
 }
 
-export function convertArrayToObject(arr) {
+export function convertArrayToObject(arr: any[]): Record<string, any> {
     if (!Array.isArray(arr)) {
         return arr;
     }
-    const obj = {};
+    const obj: Record<string, any> = {};
 
     for (const item of arr) {
         const key = item["name"];
@@ -89,12 +86,12 @@ export function transformJsonToForm(obj: any) {
     return result;
 }
 
-export function convertObjectToArray(obj) {
+export function convertObjectToArray(obj: Record<string, any>): Record<string, any> {
     if (!obj || typeof obj !== "object") {
         return obj;
     }
 
-    const arr = [];
+    const arr: any[] = [];
 
     for (const key in obj) {
         if (key !== "id" && obj.hasOwnProperty(key)) {

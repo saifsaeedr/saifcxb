@@ -1,5 +1,4 @@
 <script lang="ts">
-    import {_} from "@/i18n";
     import {Engine, functionCreateDatatable, Pagination, RowsPerPage, Sort,} from "svelte-datatables-net";
     import {Dmart, QueryType, SortyType} from "@edraj/tsdmart";
     import cols from "@/utils/jsons/list_cols.json";
@@ -28,6 +27,7 @@
     import ListViewActionBar from "@/components/management/ListViewActionBar.svelte";
     import {currentListView} from "@/stores/global";
     import {untrack} from "svelte";
+    import {getRowsPerPageSetting, getValueByPath} from "@/utils/listViewUtils";
 
     $goto
 
@@ -104,25 +104,11 @@
       objectDatatable.arraySearchableColumns = Object.keys(columns);
   });
 
-  function value(path: string, data, type) {
-    if (data === null) {
-      return $_("not_applicable");
-    }
-    if (path.length == 1 && path[0].length > 0 && typeof(data) === "object" && path[0] in data) {
-      if (type == "json") return JSON.stringify(data[path[0]], undefined, 1);
-      else return data[path[0]];
-    }
-    if (path.length > 1 && path[0].length > 0 && path[0] in data) {
-      return value(path.slice(1), data[path[0]], type);
-    }
-    return $_("not_applicable");
-  }
 
   let height: number = $state(0);
   let numberActivePage: number = page || 1;
   let propNumberOfPages: number = $state(1);
-  let numberRowsPerPage: number =
-    parseInt(typeof localStorage !==  'undefined' && localStorage.getItem("rowPerPage")) || 15;
+  let numberRowsPerPage: number = getRowsPerPageSetting();
   let paginationBottomInfoFrom = $derived(
       objectDatatable.numberRowsPerPage *  (objectDatatable.numberActivePage - 1) + 1
   );
@@ -132,9 +118,6 @@
       )
   );
 
-  function setQueryParam(pair: any) {
-    $goto('$leaf', {...$params, ...pair})
-  }
 
   function setNumberOfPages() {
     propNumberOfPages = Math.ceil(total / numberRowsPerPage);
@@ -192,23 +175,6 @@
   let modalData: any = $state({});
   let open = $state(false);
 
-  function redirectToEntry(record: any) {
-    const shortname = record.shortname;
-    const schema_shortname = record.attributes?.payload?.schema_shortname;
-    let tmp_subpath = record.subpath.replaceAll("/", "-");
-
-    $goto(
-      "/management/content/[space_name]/[subpath]/[shortname]/[resource_type]",
-      {
-        space_name: space_name,
-        subpath: tmp_subpath,
-        shortname: shortname,
-        resource_type: record.resource_type,
-      }
-    );
-
-  }
-
   async function onListClick(event: any, record: any) {
     if (!is_clickable) {
       return;
@@ -261,6 +227,31 @@
     redirectToEntry(record);
   }
 
+    /**
+     * Sets query parameters for navigation
+     */
+    export function setQueryParam(params: any) {
+        $goto('$leaf', {...params});
+    }
+
+    /**
+     * Redirects to entry detail page
+     */
+    export function redirectToEntry(record: any) {
+        const shortname = record.shortname;
+        const tmp_subpath = record.subpath.replaceAll("/", "-");
+
+        $goto(
+            "/management/content/[space_name]/[subpath]/[shortname]/[resource_type]",
+            {
+                space_name: space_name,
+                subpath: tmp_subpath,
+                shortname: shortname,
+                resource_type: record.resource_type,
+            }
+        );
+    }
+
   $effect(() => {
     if (
       old_search !== $searchListView &&
@@ -286,6 +277,7 @@
           sort_order: objectDatatable.stringSortOrder,
         };
         setQueryParam({
+        ...$params,
           sortBy: objectDatatable.stringSortBy.toString(),
           sortOrder: objectDatatable.stringSortOrder,
         });
@@ -501,7 +493,7 @@
                     {/if}
                     {#each Object.keys(columns) as col}
                       <TableBodyCell class="p-2 border border-gray-300 cursor-pointer">
-                        {value(columns[col].path.split("."), row, columns[col].type)}
+                        {getValueByPath(columns[col].path.split("."), row, columns[col].type)}
                       </TableBodyCell>
                     {/each}
                   </div>

@@ -9,6 +9,10 @@
     import {FilterOutline, FilterSolid} from 'flowbite-svelte-icons';
     import Aggregation from "@/components/management/tools/Aggregation.svelte";
     import Prism from "@/components/Prism.svelte";
+    import {addDateFilters, createBaseQuery} from "@/utils/routes/queryHelpers";
+
+    // Constants
+    const DEFAULT_QUERY_LIMIT = 10;
 
     let spaces = $state([]);
     let space_name: string = $state("");
@@ -20,7 +24,7 @@
     let from_date: string = $state("");
     let to_date: string = $state("");
     let offset: number = $state(0);
-    let limit: number = $state(10);
+    let limit: number = $state(DEFAULT_QUERY_LIMIT);
     let retrieve_attachments: boolean = $state(false);
     let retrieve_json_payload: boolean = $state(false);
 
@@ -33,7 +37,7 @@
     let response = $state(null);
     let isDisplayFilter = $state(false);
 
-    let selectedSpacename = null;
+    let selectedSpacename = $state(null);
     let tempSubpaths = $state([]);
     let subpaths = $state([]);
 
@@ -61,49 +65,41 @@
 
         const query_request: QueryRequest = {
             type: queryType,
-            space_name,
-            subpath,
-            filter_types: resource_type ? [resource_type] : [],
-            filter_shortnames: resource_shortnames ? resource_shortnames.split(",") : [],
-            retrieve_attachments,
-            retrieve_json_payload,
             exact_subpath: true,
-            search,
-            offset,
-            limit,
+            ...createBaseQuery({
+                space_name,
+                subpath,
+                resource_type,
+                resource_shortnames,
+                search,
+                offset,
+                limit,
+                retrieve_attachments,
+                retrieve_json_payload,
+            })
         };
 
-        if (from_date) {
-            query_request.from_date = `${from_date}T00:00:00.000Z`;
-        }
-        if (to_date) {
-            query_request.to_date = `${to_date}T00:00:00.000Z`;
-        }
+        addDateFilters(query_request, from_date, to_date);
 
         response = await Dmart.query(query_request);
     }
 
     async function handleDownload() {
         const body: any = {
-            space_name,
-            subpath,
             type: "search",
-            search: search || "",
-            retrieve_json_payload: true,
-            filter_types: resource_type ? [resource_type] : [],
-            filter_shortnames: resource_shortnames
-                ? resource_shortnames.split(",")
-                : [],
-            offset,
-            limit,
+            ...createBaseQuery({
+                space_name,
+                subpath,
+                resource_type,
+                resource_shortnames,
+                search,
+                offset,
+                limit,
+                retrieve_json_payload: true,
+            })
         };
 
-        if (from_date) {
-            body.from_date = `${from_date}T00:00:00.000Z`;
-        }
-        if (to_date) {
-            body.to_date = `${to_date}T00:00:00.000Z`;
-        }
+        addDateFilters(body, from_date, to_date);
 
         const data = await Dmart.csv(body);
         if (data?.status === "failed") {

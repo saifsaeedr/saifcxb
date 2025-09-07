@@ -118,7 +118,6 @@
                 await updateMeta();
                 return;
             }
-            console.log(resourceType, contentType)
             let response;
             if (resourceType == ResourceAttachmentType.comment) {
                 response = await Dmart.request({

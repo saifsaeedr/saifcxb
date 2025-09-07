@@ -282,6 +282,20 @@
     let selectedWorkflow = $state(null);
 
     $effect(()=>{
+        if(isOpen === false) {
+            content = {
+                json: {}
+            };
+            metaContent = {};
+            contentType = "json";
+            errorContent = null;
+            selectedSchema = null;
+            selectedWorkflow = null;
+            selectedInputMode = InputMode.form;
+        }
+    });
+
+    $effect(()=>{
        if(allowedResourceTypes.length === 1) {
            untrack(()=>{
                selectedResourceType = allowedResourceTypes[0].value;

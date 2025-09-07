@@ -1,6 +1,6 @@
 import {generateUUID} from "@/utils/uuid";
 
-export function transformEntryToRender(entries) {
+export function transformEntryToRender(entries: any): any {
     if (entries.properties) {
         const properties = [];
         Object.keys(entries.properties).forEach((entry) => {
@@ -39,22 +39,22 @@ export function removeEmpty(data: any): any {
     }
 
     // Handle objects
-    // if (typeof data === 'object') {
-    //     const cleanedObj = { ...data };
-    //     let isEmpty = true;
-    //
-    //     for (const key in cleanedObj) {
-    //         const cleanedValue = removeEmpty(cleanedObj[key]);
-    //         if (cleanedValue === undefined) {
-    //             delete cleanedObj[key];
-    //         } else {
-    //             cleanedObj[key] = cleanedValue;
-    //             isEmpty = false;
-    //         }
-    //     }
-    //
-    //     return isEmpty ? undefined : cleanedObj;
-    // }
+    if (typeof data === 'object') {
+        const cleanedObj = { ...data };
+        let isEmpty = true;
+
+        for (const key in cleanedObj) {
+            const cleanedValue = removeEmpty(cleanedObj[key]);
+            if (cleanedValue === undefined) {
+                delete cleanedObj[key];
+            } else {
+                cleanedObj[key] = cleanedValue;
+                isEmpty = false;
+            }
+        }
+
+        return isEmpty ? undefined : cleanedObj;
+    }
 
     // Handle strings
     if (typeof data === 'string' && data.trim() === '') {

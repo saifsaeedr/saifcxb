@@ -1,6 +1,14 @@
 <script lang="ts">
     import {Accordion, AccordionItem, Button, Card, Checkbox, Input, Label, Select} from "flowbite-svelte";
     import {transformFormToJson, transformJsonToForm} from "@/utils/editors/schemaEditorUtils";
+    import {
+        addArrayItem,
+        addProperty,
+        createDefaultSchemaContent,
+        removeProperty,
+        schemaTypes,
+        toggleRequired
+    } from "@/utils/schemaFormUtils";
 
 
     let {
@@ -10,113 +18,27 @@
     } = $props();
 
     if (!content || Object.keys(content).length === 0) {
-        content = {
-            type: "object",
-            properties: {},
-            required: []
-        };
+        content = createDefaultSchemaContent();
     }
 
     let formContent = $state(transformJsonToForm(
         $state.snapshot(content)
     ));
 
-    const schemaTypes = [
-        { value: "string", name: "String" },
-        { value: "number", name: "Number" },
-        { value: "integer", name: "Integer" },
-        { value: "boolean", name: "Boolean" },
-        { value: "object", name: "Object" },
-        { value: "array", name: "Array" },
-        { value: "null", name: "Null" }
-    ];
-
-    function addProperty(parentPath = "") {
-        const newProperty = {
-            id: crypto.randomUUID(),
-            name: "",
-            type: "string",
-            title: "",
-            description: ""
-        };
-
-        if (parentPath) {
-            const parent = getPropertyByPath(formContent, parentPath);
-            if (parent && !parent.properties) {
-                parent.properties = [];
-            }
-            if (parent) {
-                parent.properties.push(newProperty);
-            }
-        } else {
-            if (!formContent.properties) {
-                formContent.properties = [];
-            }
-            formContent.properties.push(newProperty);
-        }
-
-        formContent = { ...formContent };
+    function handleAddProperty(parentPath = "") {
+        formContent = addProperty(formContent, parentPath);
     }
 
-    function addArrayItem(parentPath) {
-        const parent = getPropertyByPath(formContent, parentPath);
-        if (parent) {
-            if (!parent.items) {
-                parent.items = {
-                    id: crypto.randomUUID(),
-                    type: "string"
-                };
-            }
-
-            if (parent.items.type === "object" && !parent.items.properties) {
-                parent.items.properties = [];
-            }
-
-            formContent = { ...formContent };
-        }
+    function handleAddArrayItem(parentPath) {
+        formContent = addArrayItem(formContent, parentPath);
     }
 
-    function removeProperty(path, index) {
-        const parts = path.split('.');
-        let current = formContent;
-
-        for (let i = 0; i < parts.length - 1; i++) {
-            if (!current[parts[i]]) return;
-            current = current[parts[i]];
-        }
-
-        const lastPart = parts[parts.length - 1];
-        if (!current[lastPart]) return;
-
-        current[lastPart].splice(index, 1);
-        formContent = { ...formContent };
+    function handleRemoveProperty(path, index) {
+        formContent = removeProperty(formContent, path, index);
     }
 
-    function getPropertyByPath(obj, path) {
-        const parts = path.split('.');
-        let current = obj;
-
-        for (const part of parts) {
-            if (!current[part]) return null;
-            current = current[part];
-        }
-
-        return current;
-    }
-
-    function toggleRequired(propertyName) {
-        if (!formContent.required) {
-            formContent.required = [];
-        }
-
-        const index = formContent.required.indexOf(propertyName);
-        if (index === -1) {
-            formContent.required.push(propertyName);
-        } else {
-            formContent.required.splice(index, 1);
-        }
-
-        formContent = { ...formContent };
+    function handleToggleRequired(propertyName) {
+        formContent = toggleRequired(formContent, propertyName);
     }
 
     function isRequired(propertyName) {
@@ -154,7 +76,7 @@
         <div class="border p-4 rounded-lg">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="font-semibold">Properties</h3>
-                <Button size="xs" color="blue" onclick={() => addProperty()}>Add Property</Button>
+                <Button size="xs" color="blue" onclick={() => handleAddProperty()}>Add Property</Button>
             </div>
 
             {#if formContent.properties && formContent.properties.length > 0}
@@ -260,7 +182,7 @@
                                                         <div class="col-span-2">
                                                             <Label>Object Properties</Label>
                                                             <div class="border p-2 rounded-md mt-1">
-                                                                <Button size="xs" color="blue" onclick={() => addProperty(`properties.${index}.items`)}>Add Object Property</Button>
+                                                                <Button size="xs" color="blue" onclick={() => handleAddProperty(`properties.${index}.items`)}>Add Object Property</Button>
 
                                                                 {#if property.items.properties.length > 0}
                                                                     {#each property.items.properties as itemProperty, itemIndex}
@@ -307,7 +229,7 @@
                                     <div class="border p-3 rounded-md bg-gray-50">
                                         <div class="flex justify-between items-center mb-2">
                                             <h4 class="font-medium">Object Properties</h4>
-                                            <Button size="xs" color="blue" onclick={() => addProperty(`properties.${index}`)}>Add Object Property</Button>
+                                            <Button size="xs" color="blue" onclick={() => handleAddProperty(`properties.${index}`)}>Add Object Property</Button>
                                         </div>
 
                                         {#if property.properties && property.properties.length > 0}

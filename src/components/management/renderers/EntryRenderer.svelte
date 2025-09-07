@@ -1,6 +1,6 @@
 <script lang="ts">
     import ListView from "@/components/management/ListView.svelte";
-    import {Dmart, RequestType, ResourceType, type ResponseEntry} from "@edraj/tsdmart";
+    import {Dmart, ResourceType, type ResponseEntry} from "@edraj/tsdmart";
     import {checkAccess} from "@/utils/checkAccess";
     import {
         ClockOutline,
@@ -18,7 +18,6 @@
     } from "flowbite-svelte-icons";
     import {JSONEditor, Mode} from "svelte-jsoneditor";
     import {jsonEditorContentParser} from "@/utils/jsonEditor";
-    import {Level, showToast} from "@/utils/toast";
     import Prism from "@/components/Prism.svelte";
     import Table2Cols from "@/components/management/Table2Cols.svelte";
     import Attachments from "@/components/management/renderers/Attachments.svelte";
@@ -29,9 +28,8 @@
     import MetaRoleForm from "@/components/management/forms/MetaRoleForm.svelte";
     import MetaPermissionForm from "@/components/management/forms/MetaPermissionForm.svelte";
     import {untrack} from "svelte";
-    import {goto, params} from "@roxi/routify";
+    import {goto} from "@roxi/routify";
     import HistoryListView from "@/components/management/HistoryListView.svelte";
-    import {removeEmpty} from "@/utils/renderer/schemaEntryRenderer";
     import MetaTicketForm from "@/components/management/forms/MetaTicketForm.svelte";
     import WorkflowDiagram from "@/components/management/diagram/WorkflowDiagram.svelte";
     import SchemaDiagram from "@/components/management/diagram/SchemaDiagram.svelte";
@@ -44,9 +42,18 @@
     import {getChildren} from "@/lib/dmart_services";
     import RolesExplorer from "@/components/management/renderers/RolesExplorer.svelte";
     import PermissionsExplorer from "@/components/management/renderers/PermissionsExplorer.svelte";
+    import {
+        deleteEntry,
+        getExactSubpathValue,
+        moveEntryToTrash,
+        progressTicket,
+        saveEntry
+    } from "@/utils/entryManagement";
 
     $goto
 
+    const EDITOR_INIT_DELAY = 512;
+    const DEFAULT_RECORDS_LIMIT = 50;
 
     enum TabMode {
         list = 0,
@@ -88,7 +95,7 @@
         originalJeContent = jsonEditorContentParser(
             $state.snapshot(jeContent)
         );
-    }, 512);
+    }, EDITOR_INIT_DELAY);
     let isJEDirty = $state(false);
 
     let ticketData: any = $state({
@@ -115,86 +122,65 @@
     let validateMetaForm;
     let validateRTForm;
 
-    async function progressTicket(e){
+    async function handleProgressTicket(e){
         e.preventDefault();
-        try {
-            await Dmart.progress_ticket(
-                space_name,
-                subpath,
-                entry.shortname,
-                ticketData.action,
-                ticketData.resolution,
-                ticketData.comment,
-            );
+        const result = await progressTicket(
+            space_name,
+            subpath,
+            entry.shortname,
+            ticketData.action,
+            ticketData.resolution,
+            ticketData.comment,
+        );
+        
+        if (result.success) {
             ticketData = {
                 action: null,
                 resolution: null,
                 comment: null,
             }
-            showToast(Level.info, `Ticket has been updated successfully!`);
             refreshEntry();
-        } catch (error) {
-            showToast(Level.warn, `Failed to update the ticket!`);
+        } else {
             isActionLoading = false;
-            return;
         }
     }
 
-    function getParentSubpath(path: string): string {
-        const normalizedPath = path.replace(/^\/+|\/+$/g, "");
-        const parts = normalizedPath.split("/");
 
-        if (parts.length <= 1 || (parts.length === 1 && parts[0] === "")) {
-            return "/";
+    function navigateAfterEntryAction() {
+        if(resource_type === ResourceType.space) {
+            $goto(`/management/content`);
+        } else if(resource_type === ResourceType.folder) {
+            const _subpath = subpath.split("/").slice(0, -1).join("-") || "";
+            $goto(`/management/content/[space_name]/[subpath]`, {
+                space_name: space_name,
+                subpath: _subpath
+            });
+        } else {
+            $goto(`/management/content/[space_name]/[subpath]`, {
+                space_name: space_name,
+                subpath: subpath
+            });
         }
-
-        return "/" + parts.slice(0, -1).join("/");
     }
 
     async function handleSave(){
         isActionLoading = true;
-        const content = jsonEditorContentParser($state.snapshot(jeContent));
-
-        const shortname = content.shortname;
-        delete content.uuid;
-        delete content.shortname;
-
-        if (resource_type === ResourceType.schema) {
-            content.payload.body = removeEmpty(content.payload.body);
-        }
-        else if(resource_type === ResourceType.content && subpath === "workflows") {
-            content.payload = {
-                body: removeEmpty(jsonEditorContentParser($state.snapshot(content.payload.body))),
-                schema: 'workflow',
-                content_type: "json"
-            };
-        }
-
-        if(resource_type === ResourceType.user && content.password.startsWith("$argon2id")){
-            delete content.password;
-        }
-
-        try {
-            errorMessage = null;
-            await Dmart.request({
-                space_name: space_name,
-                request_type: resource_type === ResourceType.user ? RequestType.update : RequestType.replace,
-                records: [{
-                    resource_type: resource_type,
-                    shortname: shortname,
-                    subpath: resource_type === ResourceType.folder ? getParentSubpath(subpath)  : subpath,
-                    attributes: removeEmpty(content)
-                }]
-            })
-            showToast(Level.info, `Entry has been updated successfully!`);
+        errorMessage = null;
+        
+        const result = await saveEntry(
+            $state.snapshot(jeContent),
+            space_name,
+            subpath,
+            resource_type
+        );
+        
+        if (result.success) {
             await refreshEntry();
+        } else {
+            errorMessage = result.errorMessage;
         }
-        catch (error) {
-            errorMessage = error.response.data;
-        }
-        finally {
-            isActionLoading = false;
-        }
+        
+        isActionLoading = false;
     }
 
     let openDeleteModal = $state(false);
@@ -204,107 +190,42 @@
     async function deleteCurrentEntry() {
         isActionLoading = true;
 
-        let targetSubpath: string;
-        if (resource_type === ResourceType.folder) {
-            const arr = subpath.split("/");
-            arr[arr.length - 1] = "";
-            targetSubpath = arr.join("/");
+        const result = await deleteEntry(entry, space_name, subpath, resource_type);
+        
+        if (result.success) {
+            navigateAfterEntryAction();
         } else {
-            targetSubpath = subpath;
+            errorMessage = result.errorMessage;
         }
-
-        try {
-            await Dmart.request({
-                space_name: space_name,
-                request_type: RequestType.delete,
-                records: [{
-                    resource_type: resource_type,
-                    shortname: entry.shortname,
-                    subpath: targetSubpath || '/',
-                    attributes: {}
-                }]
-            });
-            showToast(Level.info, `Entry deleted successfully`);
-            if(resource_type === ResourceType.space) {
-                $goto(`/management/content`);
-            } else if(resource_type === ResourceType.folder) {
-                const _subpath = subpath.split("/").slice(0, -1).join("-") || "";
-                $goto(`/management/content/[space_name]/[subpath]`, {
-                    space_name: space_name,
-                    subpath: _subpath
-                });
-            } else {
-                $goto(`/management/content/[space_name]/[subpath]`, {
-                    space_name: space_name,
-                    subpath: subpath
-                });
-            }
-        } catch (error) {
-            errorMessage = error.message;
-            showToast(Level.warn, `Failed to delete the entry!`);
-        } finally {
-            isActionLoading = false;
-        }
+        
+        isActionLoading = false;
     }
 
     async function moveToTrash() {
         isActionLoading = true;
 
-        try {
-            const moveResourceType = $params.resource_type
-                || ($params.subpath && ResourceType.folder)
-                || ResourceType.space;
-            const moveNewSubpath = moveResourceType === ResourceType.folder
-                ? ($params.subpath.split("/").slice(0, -1).join("-") || '/')
-                : $params.subpath;
-            const moveAttrb = {
-                src_space_name: $params.space_name,
-                src_subpath: moveNewSubpath,
-                src_shortname: entry.shortname,
-                dest_space_name: 'personal',
-                dest_subpath: `/people/${$user.shortname}/trash/${$params.space_name}/${moveNewSubpath}`.replaceAll('//', '/'),
-                dest_shortname: entry.shortname,
-            };
-            await Dmart.request({
-                space_name: $params.space_name,
-                request_type: RequestType.move,
-                records: [
-                    {
-                        resource_type: moveResourceType,
-                        shortname: entry.shortname,
-                        subpath: moveNewSubpath,
-                        attributes: moveAttrb,
-                    },
-                ],
-            });
-            showToast(Level.info, `Entry deleted successfully`);
-            if(resource_type === ResourceType.space) {
-                $goto(`/management/content`);
-            } else if(resource_type === ResourceType.folder) {
-                const _subpath = subpath.split("/").slice(0, -1).join("-") || "";
-                $goto(`/management/content/[space_name]/[subpath]`, {
-                    space_name: space_name,
-                    subpath: _subpath
-                });
-            } else {
-                $goto(`/management/content/[space_name]/[subpath]`, {
-                    space_name: space_name,
-                    subpath: subpath
-                });
-            }
-        } catch (error) {
-            errorMessage = error.message;
-            showToast(Level.warn, `Failed to delete the entry!`);
-        } finally {
-            isActionLoading = false;
+        const result = await moveEntryToTrash(
+            entry, 
+            space_name, 
+            subpath, 
+            resource_type, 
+            $user.shortname
+        );
+        
+        if (result.success) {
+            navigateAfterEntryAction();
+        } else {
+            errorMessage = result.errorMessage;
         }
+        
+        isActionLoading = false;
     }
 
     async function refreshEntry() {
         if (resource_type === ResourceType.folder) {
             if(isJEDirty){
                 entry = await Dmart.retrieve_entry(resource_type, space_name, getParentPath(subpath), entry.shortname, true, true);
-                const children = await getChildren(space_name, getParentPath(subpath), 50, 0, [ResourceType.folder]);
+                const children = await getChildren(space_name, getParentPath(subpath), DEFAULT_RECORDS_LIMIT, 0, [ResourceType.folder]);
                 $spaceChildren.set(`${space_name}:/${getParentPath(subpath)}`.replaceAll('//', '/'), children.records || []);
                 $spaceChildren = $spaceChildren;
             }
@@ -317,7 +238,7 @@
             originalJeContent = jsonEditorContentParser(
                 $state.snapshot(jeContent)
             );
-        }, 512);
+        }, EDITOR_INIT_DELAY);
         currentEntry.set({
             entry,
             refreshEntry
@@ -338,13 +259,6 @@
             });
         }
     });
-
-    async function getPayloadSchema() {
-        if(schemaShortname === "folder_rendering"){
-            return await Dmart.retrieve_entry(ResourceType.schema,"management","schema",schemaShortname,true,false)
-        }
-        return await Dmart.retrieve_entry(ResourceType.schema,space_name,"schema",schemaShortname,true,false)
-    }
 
     let isRefreshLoading = $state(false);
     async function handleRefresh(e){
@@ -372,16 +286,6 @@
         }
     });
 
-    function getExactSubpathValue(){
-        if(
-            space_name === 'personal'
-            && subpath.startsWith('people/')
-            && subpath.endsWith('/trash')
-        ){
-            return false;
-        }
-        return true;
-    }
 
     let showUnsavedChangesModal = $state(false);
     let pendingRefreshAction: (() => void) | null = $state(null);
@@ -619,7 +523,7 @@
                     sort_by={entry?.payload?.body?.sort_by ?? null}
                     sort_order={entry?.payload?.body?.sort_type ?? null}
                     {canDelete}
-                    exact_subpath={getExactSubpathValue()}
+                    exact_subpath={getExactSubpathValue(space_name, subpath)}
                 />
             {:else}
                 <Table2Cols entry={{ "Resource type": resource_type, ...entry }}/>
