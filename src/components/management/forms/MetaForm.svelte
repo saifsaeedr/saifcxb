@@ -39,6 +39,9 @@
             ku: formData.description?.ku || null
         },
     }
+    if(formData.is_active === undefined || formData.is_active === null){
+        formData.is_active = true;
+    }
 
     let form;
     $effect(() => {
