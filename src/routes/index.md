@@ -1,4 +1,5 @@
 <script lang="ts">
+import {StarSolid,FolderSolid,BriefcaseSolid,LayersSolid} from 'flowbite-svelte-icons';
 </script>
 <div class="prose">
 <div class="flex flex-row" style="width: 98vw">
