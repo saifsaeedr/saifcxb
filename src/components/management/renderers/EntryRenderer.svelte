@@ -122,30 +122,6 @@
     let validateMetaForm;
     let validateRTForm;
 
-    async function handleProgressTicket(e){
-        e.preventDefault();
-        const result = await progressTicket(
-            space_name,
-            subpath,
-            entry.shortname,
-            ticketData.action,
-            ticketData.resolution,
-            ticketData.comment,
-        );
-        
-        if (result.success) {
-            ticketData = {
-                action: null,
-                resolution: null,
-                comment: null,
-            }
-            refreshEntry();
-        } else {
-            isActionLoading = false;
-        }
-    }
-
-
     function navigateAfterEntryAction() {
         if(resource_type === ResourceType.space) {
             $goto(`/management/content`);

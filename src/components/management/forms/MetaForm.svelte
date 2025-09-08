@@ -26,7 +26,7 @@
     formData = {
         ...formData,
         shortname: formData.shortname || null,
-        is_active: formData.is_active || true,
+        is_active: formData.is_active,
         slug: formData.slug || null,
         displayname: {
             en: formData.displayname?.en || null,
