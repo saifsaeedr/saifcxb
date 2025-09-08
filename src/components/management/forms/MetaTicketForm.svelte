@@ -1,12 +1,14 @@
 <script lang="ts">
     import {Alert, Button, Card, Input, Label, Select, TextPlaceholder} from "flowbite-svelte";
     import {Dmart, ResourceType} from "@edraj/tsdmart";
+    import {Level, showToast} from "@/utils/toast";
 
     let {
         space_name,
+        subpath,
+        shortname,
         meta,
         formData = $bindable(),
-        progressTicket,
     } = $props();
 
     const userRoles = JSON.parse(localStorage.getItem("roles"));
@@ -57,6 +59,28 @@
             formData.comment = comment;
         }
     });
+
+    /**
+     * Progresses a ticket with the given data
+     */
+    async function progressTicket(e): Promise<{ success: boolean; errorMessage?: string }> {
+        e.preventDefault();
+        try {
+            await Dmart.progress_ticket(
+                space_name,
+                subpath,
+                shortname,
+                ticket_action,
+                resolution,
+                comment,
+            );
+            showToast(Level.info, `Ticket has been updated successfully!`);
+            return { success: true };
+        } catch (error: any) {
+            showToast(Level.warn, `Failed to update the ticket!`);
+            return { success: false, errorMessage: error.message };
+        }
+    }
 </script>
 
 <Card class="p-4 max-w-4xl mx-auto my-2">

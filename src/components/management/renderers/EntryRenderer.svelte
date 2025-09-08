@@ -46,7 +46,6 @@
         deleteEntry,
         getExactSubpathValue,
         moveEntryToTrash,
-        progressTicket,
         saveEntry
     } from "@/utils/entryManagement";
 
@@ -528,7 +527,7 @@
                     {:else if resource_type === ResourceType.permission}
                         <MetaPermissionForm bind:formData={jeContent.json} bind:validateFn={validateRTForm} readOnly={false} />
                     {:else if resource_type === ResourceType.ticket}
-                        <MetaTicketForm {space_name} meta={jeContent.json} bind:formData={ticketData} {progressTicket} />
+                        <MetaTicketForm {space_name} {subpath} shortname={entry.shortname} meta={jeContent.json} bind:formData={ticketData} />
                     {/if}
                     {#if jeContent?.json?.payload?.body}
                         <Card class="p-4 max-w-4xl mx-auto my-2">

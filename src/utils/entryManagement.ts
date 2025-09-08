@@ -161,34 +161,6 @@ export function getExactSubpathValue(space_name: string, subpath: string): boole
 }
 
 /**
- * Progresses a ticket with the given data
- */
-export async function progressTicket(
-    space_name: string,
-    subpath: string,
-    entryShortname: string,
-    action: string,
-    resolution: string,
-    comment: string
-): Promise<{ success: boolean; errorMessage?: string }> {
-    try {
-        await Dmart.progress_ticket(
-            space_name,
-            subpath,
-            entryShortname,
-            action,
-            resolution,
-            comment,
-        );
-        showToast(Level.info, `Ticket has been updated successfully!`);
-        return { success: true };
-    } catch (error: any) {
-        showToast(Level.warn, `Failed to update the ticket!`);
-        return { success: false, errorMessage: error.message };
-    }
-}
-
-/**
  * Gets payload schema for a given schema shortname
  */
 export async function getPayloadSchema(schemaShortname: string, space_name: string): Promise<any> {
