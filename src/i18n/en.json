@@ -190,8 +190,21 @@
   "schema_shortname": "Schema",
   "qatool": "Data Quality",
   "download_csv": "Download CSV",
+  "download_zip": "Download ZIP",
   "from": "From",
   "to": "To",
   "retrieve_attachments": "Retrieve attachments",
-  "retrieve_json_payload": "Retrieve json payload"
+  "retrieve_json_payload": "Retrieve json payload",
+  "import_warning_message": "This action will replace all existing data. Please make sure you have a backup before proceeding.",
+  "select_zip_file": "Select ZIP file",
+  "selected_file": "Selected file",
+  "extra_parameter": "Extra parameter",
+  "optional": "optional",
+  "enter_extra_parameter": "Enter extra parameter",
+  "upload_and_import": "Upload and Import",
+  "uploading": "Uploading",
+  "please_select_zip_file": "Please select a ZIP file",
+  "invalid_file_type": "Invalid file type. Please select a ZIP file.",
+  "import_successful": "Import completed successfully",
+  "import_failed": "Import failed. Please try again."
 }

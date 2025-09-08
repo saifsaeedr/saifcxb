@@ -1,8 +1,7 @@
 <script>
     import {Card} from 'flowbite-svelte';
-    import {CalendarMonthOutline, InfoCircleOutline, SearchOutline} from 'flowbite-svelte-icons';
+    import {CalendarMonthOutline, InfoCircleOutline, SearchOutline, FileImportOutline, FileExportOutline} from 'flowbite-svelte-icons';
     import {goto} from "@roxi/routify";
-
     $goto
 </script>
 
@@ -40,6 +39,28 @@
                 </div>
                 <h3 class="text-xl font-bold mb-2">Query</h3>
                 <p class="text-gray-600">Perform queries against connected dmart instance.</p>
+            </div>
+        </Card>
+
+        <Card class="p-4 hover:shadow-lg transition-shadow cursor-pointer"
+              onclick={()=>$goto('/management/tools/import')}>
+            <div class="flex flex-col items-center text-center">
+                <div class="p-3 bg-tertiary-100 rounded-full mb-4">
+                    <FileImportOutline class="w-12 h-12 text-tertiary-600" />
+                </div>
+                <h3 class="text-xl font-bold mb-2">Import</h3>
+                <p class="text-gray-600">Import entries based on zip file.</p>
+            </div>
+        </Card>
+
+        <Card class="p-4 hover:shadow-lg transition-shadow cursor-pointer"
+              onclick={()=>$goto('/management/tools/export')}>
+            <div class="flex flex-col items-center text-center">
+                <div class="p-3 bg-tertiary-100 rounded-full mb-4">
+                    <FileExportOutline class="w-12 h-12 text-tertiary-600" />
+                </div>
+                <h3 class="text-xl font-bold mb-2">Export</h3>
+                <p class="text-gray-600">Export entries as zip file.</p>
             </div>
         </Card>
     </div>

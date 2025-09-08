@@ -190,8 +190,21 @@
   "schema_shortname": "مخطط",
   "qatool": "جودة البيانات",
   "download_csv": "تنزيل ملف csv",
+  "download_zip": "تنزيل ملف zip",
   "from": "من",
   "to": "إلى",
   "retrieve_attachments": "استرداد المرفقات",
-  "retrieve_json_payload": "استرداد حمولة json"
+  "retrieve_json_payload": "استرداد حمولة json",
+  "import_warning_message": "سيؤدي هذا الإجراء إلى استبدال جميع البيانات الموجودة. يرجى التأكد من وجود نسخة احتياطية قبل المتابعة.",
+  "select_zip_file": "اختر ملف ZIP",
+  "selected_file": "الملف المحدد",
+  "extra_parameter": "معامل إضافي",
+  "optional": "اختياري",
+  "enter_extra_parameter": "أدخل معامل إضافي",
+  "upload_and_import": "رفع واستيراد",
+  "uploading": "جاري الرفع",
+  "please_select_zip_file": "يرجى اختيار ملف ZIP",
+  "invalid_file_type": "نوع ملف غير صالح. يرجى اختيار ملف ZIP.",
+  "import_successful": "تم الاستيراد بنجاح",
+  "import_failed": "فشل في الاستيراد. يرجى المحاولة مرة أخرى."
 }
