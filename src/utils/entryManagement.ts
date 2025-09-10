@@ -165,7 +165,7 @@ export function getExactSubpathValue(space_name: string, subpath: string): boole
  */
 export async function getPayloadSchema(schemaShortname: string, space_name: string): Promise<any> {
     if (schemaShortname === "folder_rendering") {
-        return await Dmart.retrieve_entry(ResourceType.schema, "management", "schema", schemaShortname, true, false);
+        return await Dmart.retrieveEntry({resource_type: ResourceType.schema, space_name: "management", subpath: "schema", shortname: schemaShortname, retrieve_json_payload: true, retrieve_attachments: false, validate_schema: true});
     }
-    return await Dmart.retrieve_entry(ResourceType.schema, space_name, "schema", schemaShortname, true, false);
+    return await Dmart.retrieveEntry({resource_type: ResourceType.schema, space_name, subpath: "schema", shortname: schemaShortname, retrieve_json_payload: true, retrieve_attachments: false, validate_schema: true});
 }

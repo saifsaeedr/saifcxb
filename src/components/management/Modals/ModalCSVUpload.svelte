@@ -20,6 +20,7 @@
     let isUploading = $state(false);
     let resourceTypeError = $state(false);
     let schemaError = $state(false);
+    let isUpdate = $state(false);
 
     function parseQuerySchemaResponse(schemas){
         if (schemas === null) {
@@ -74,12 +75,15 @@
 
         try {
             isUploading = true;
-            const response = await Dmart.resources_from_csv(
-                space_name,
-                subpath,
-                selectedResourceType,
-                selectedSchema,
-                payloadFiles[0]
+            const response = await Dmart.resourcesFromCsv(
+                {
+                    space_name,
+                    subpath,
+                    resourceType: selectedResourceType,
+                    schema: selectedSchema,
+                    payload: payloadFiles[0],
+                    isUpdate: isUpdate
+                }
             );
 
             if (response.status === "success") {
@@ -152,6 +156,24 @@
         <Label class="mt-3">
             CSV File
             <input type="file" accept=".csv" onchange={handleFileChange} class="mt-2 block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400" />
+        </Label>
+
+        <Label class="mt-3 flex items-start">
+            <input
+                    type="checkbox"
+                    bind:checked={isUpdate}
+                    class="mt-1 mr-3 w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+            />
+            <div class="flex-1">
+                <span class="text-sm font-medium text-gray-900 dark:text-gray-300">Update entries</span>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    {#if isUpdate}
+                        • Will update existing entries with matching shortname
+                    {:else}
+                        • Will create new entries from CSV data
+                    {/if}
+                </p>
+            </div>
         </Label>
     </div>
 

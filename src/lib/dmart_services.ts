@@ -3,7 +3,7 @@ import {spaces} from "@/stores/management/spaces";
 import {Level, showToast} from "@/utils/toast";
 
 
-export async function getAvatar(shortname: string){
+export async function getAvatar(shortname: string) {
     const query: QueryRequest = {
         "filter_shortnames": [],
         "type": QueryType.attachments,
@@ -18,20 +18,23 @@ export async function getAvatar(shortname: string){
     }
     const results = await Dmart.query(query);
 
-    if (results.records.length === 0){
+    if (results.records.length === 0) {
         return null
     }
 
-    return Dmart.get_attachment_url(
-        ResourceType.media,
-        "personal",
-        `people/${shortname}/protected/`,
-        "avatar",
-        results.records[0].attributes.payload.body,
+    return Dmart.getAttachmentUrl(
+        {
+            resource_type: ResourceType.media,
+            space_name: "personal",
+            subpath: `people/${shortname}/protected/`,
+            parent_shortname: "avatar",
+            shortname: results.records[0].attributes.payload.body,
+            ext: ''
+        },
     );
 }
 
-export async function getSpaces(ignoreFilter=false): Promise<ApiQueryResponse> {
+export async function getSpaces(ignoreFilter = false): Promise<ApiQueryResponse> {
     const _spaces: any = await Dmart.query({
         type: QueryType.spaces,
         space_name: "management",
@@ -39,11 +42,11 @@ export async function getSpaces(ignoreFilter=false): Promise<ApiQueryResponse> {
         search: "",
         limit: 100,
     });
-    if(ignoreFilter === false){
+    if (ignoreFilter === false) {
         _spaces.records = _spaces.records.filter(e => !e.attributes.hide_space)
     }
-    _spaces.records = _spaces.records.map(e=>{
-        if (e.attributes.ordinal === null ) {
+    _spaces.records = _spaces.records.map(e => {
+        if (e.attributes.ordinal === null) {
             e.attributes.ordinal = 9999;
         }
         return e;
@@ -60,7 +63,7 @@ export async function getChildren(
     offset: number = 0,
     restrict_types: Array<ResourceType> = [],
     spaces: any = null,
-    ignoreFilter=false
+    ignoreFilter = false
 ): Promise<ApiQueryResponse> {
     const folders = await Dmart.query({
         type: QueryType.search,
@@ -72,10 +75,10 @@ export async function getChildren(
         limit: limit,
         offset: offset,
     });
-    if(ignoreFilter == false && spaces !== null){
+    if (ignoreFilter == false && spaces !== null) {
         const selectedSpace = spaces.records.find(record => record.shortname === space_name);
         const hiddenFolders: string[] = selectedSpace.attributes.hide_folders;
-        if(hiddenFolders){
+        if (hiddenFolders) {
             folders.records = folders.records.filter(record => hiddenFolders.includes(record.shortname) === false);
         }
     }
@@ -88,7 +91,7 @@ export async function getChildren(
     return folders
 }
 
-export async function getChildrenAndSubChildren(subpathsPTR: any,spacename, base: string, _subpaths: any) {
+export async function getChildrenAndSubChildren(subpathsPTR: any, spacename, base: string, _subpaths: any) {
     for (const _subpath of _subpaths.records) {
         if (_subpath.resource_type === "folder") {
             const childSubpaths = await getChildren(spacename, _subpath.shortname);
@@ -98,7 +101,7 @@ export async function getChildrenAndSubChildren(subpathsPTR: any,spacename, base
     }
 }
 
-export async function fetchWorkflows(space_name: string ){
+export async function fetchWorkflows(space_name: string) {
     try {
         const result = await Dmart.query({
             search: '',

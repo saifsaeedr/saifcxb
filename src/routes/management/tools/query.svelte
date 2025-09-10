@@ -43,7 +43,7 @@
 
     onMount(() => {
         async function setup() {
-            spaces = (await Dmart.get_spaces()).records;
+            spaces = (await Dmart.getSpaces()).records;
         }
         setup();
     });

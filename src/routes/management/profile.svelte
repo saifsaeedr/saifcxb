@@ -9,7 +9,7 @@
         return displayname.ar || displayname.en || "";
     }
     async function getProfile(){
-        const profile: any = await Dmart.get_profile()
+        const profile: any = await Dmart.getProfile()
         return profile.records[0];
     }
 </script>

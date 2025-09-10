@@ -7,9 +7,9 @@
     let {
         space_name, subpath, parent_shortname,
         openViewContentModal = $bindable(), selectedAttachment
-    }:{
-        space_name:string, subpath:string, parent_shortname:string,
-        openViewContentModal:boolean, selectedAttachment:any
+    }: {
+        space_name: string, subpath: string, parent_shortname: string,
+        openViewContentModal: boolean, selectedAttachment: any
     } = $props();
 
     function getModalClass(contentType) {
@@ -41,16 +41,17 @@
     {#if selectedAttachment}
         <div class={isPdf ? "pdf-container" : "media-container"}>
             <Media
-                resource_type={ResourceType[selectedAttachment.resource_type]}
-                attributes={selectedAttachment.attributes}
-                displayname={selectedAttachment.shortname}
-                    url={Dmart.get_attachment_url(
-                    selectedAttachment.resource_type,
-                    space_name,
-                    subpath,
-                    parent_shortname,
-                    selectedAttachment.shortname,
-                    getFileExtension(selectedAttachment.attributes?.payload?.body)
+                    resource_type={ResourceType[selectedAttachment.resource_type]}
+                    attributes={selectedAttachment.attributes}
+                    displayname={selectedAttachment.shortname}
+                    url={Dmart.getAttachmentUrl({
+                    resource_type: selectedAttachment.resource_type,
+                    space_name: space_name,
+                    subpath: subpath,
+                    parent_shortname: parent_shortname,
+                    shortname: selectedAttachment.shortname,
+                    ext: getFileExtension(selectedAttachment.attributes?.payload?.body)
+                    }
                 )}
             />
         </div>

@@ -199,14 +199,30 @@
     async function refreshEntry() {
         if (resource_type === ResourceType.folder) {
             if(isJEDirty){
-                entry = await Dmart.retrieve_entry(resource_type, space_name, getParentPath(subpath), entry.shortname, true, true);
+                entry = await Dmart.retrieveEntry({
+                    resource_type,
+                    space_name,
+                    subpath: getParentPath(subpath),
+                    shortname: entry.shortname,
+                    retrieve_json_payload: true,
+                    retrieve_attachments: true,
+                    validate_schema: true
+                });
                 const children = await getChildren(space_name, getParentPath(subpath), DEFAULT_RECORDS_LIMIT, 0, [ResourceType.folder]);
                 $spaceChildren.set(`${space_name}:/${getParentPath(subpath)}`.replaceAll('//', '/'), children.records || []);
                 $spaceChildren = $spaceChildren;
             }
             await $currentListView.fetchPageRecords();
         } else {
-            entry = await Dmart.retrieve_entry(resource_type, space_name, subpath, entry.shortname, true, true);
+            entry = await Dmart.retrieveEntry({
+                resource_type,
+                space_name,
+                subpath,
+                shortname: entry.shortname,
+                retrieve_json_payload: true,
+                retrieve_attachments: true,
+                validate_schema: true
+            });
         }
         jeContent = { json: $state.snapshot(entry) };
         setTimeout(() => {

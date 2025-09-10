@@ -57,12 +57,16 @@
     async function setFolderSchemaContent(){
         try {
             isFolderFormReady = false;
-            const _schemaContent = await Dmart.retrieve_entry(
-                ResourceType.schema,
-                "management",
-                "schema",
-                "folder_rendering",
-                true
+            const _schemaContent = await Dmart.retrieveEntry(
+                {
+                    resource_type: ResourceType.schema,
+                    space_name: "management",
+                    subpath: "schema",
+                    shortname: "folder_rendering",
+                    retrieve_json_payload: true,
+                    retrieve_attachments: false,
+            validate_schema: true
+                }
             );
             content = {
                 json: _schemaContent && generateObjectFromSchema(_schemaContent.payload.body)
@@ -114,7 +118,7 @@
         });
     }
     if(selectedResourceType === ResourceType.folder) {
-        Dmart.retrieve_entry(ResourceType.schema, "management", "schema", "folder_rendering", true).then((result)=>{
+        Dmart.retrieveEntry({resource_type: ResourceType.schema, space_name: "management", subpath: "schema", shortname: "folder_rendering", retrieve_json_payload: true, retrieve_attachments: true, validate_schema: true}).then((result)=>{
             selectedSchema = "folder_rendering";
             selectedSchemaContent = result.payload.body;
             isFolderFormReady = true;

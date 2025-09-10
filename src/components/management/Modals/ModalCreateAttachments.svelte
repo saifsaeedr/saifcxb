@@ -176,15 +176,16 @@
                         ],
                     });
                 } else {
-                    response = await Dmart.upload_with_payload(
-                        space_name,
-                        parentResourceType === ResourceType.folder ? subpath : subpath + "/" + parent_shortname,
-                        meta.shortname,
-                        ResourceType[resourceType],
-                        ResourceType[resourceType] === ResourceType.json
+                    response = await Dmart.uploadWithPayload(
+                        {
+                            space_name,
+                            subpath: parentResourceType === ResourceType.folder ? subpath : subpath + "/" + parent_shortname,
+                            shortname: meta.shortname,
+                            resource_type: ResourceType[resourceType],
+                            payload_file: ResourceType[resourceType] === ResourceType.json
                             ? jsonToFile(content)
                             : payloadFiles[0],
-                        {
+                            attributes: {
                             displayname: meta.displayname,
                             description: meta.description,
                             is_active: true,
@@ -194,6 +195,7 @@
                                 body: {}
                             },
                         }
+                }
                     );
                 }
             } else if (
@@ -226,15 +228,16 @@
                         ],
                     });
                 } else {
-                    response = await Dmart.upload_with_payload(
-                        space_name,
-                        parentResourceType === ResourceType.folder ? subpath : subpath + "/" + parent_shortname,
-                        meta.shortname,
-                        ResourceType[resourceType],
-                        ResourceType[resourceType] === ResourceType.json
+                    response = await Dmart.uploadWithPayload(
+                        {
+                            space_name,
+                            subpath: parentResourceType === ResourceType.folder ? subpath : subpath + "/" + parent_shortname,
+                            shortname: meta.shortname,
+                            resource_type: ResourceType[resourceType],
+                            payload_file: ResourceType[resourceType] === ResourceType.json
                             ? jsonToFile(content)
                             : payloadFiles[0],
-                        removeEmpty({
+                            attributes: removeEmpty({
                             displayname: meta.displayname,
                             description: meta.description,
                             is_active: true,
@@ -243,6 +246,7 @@
                                 body: {}
                             },
                         })
+                }
                     );
                 }
             } else if (

@@ -12,7 +12,7 @@
 </script>
 
 {#if $params.space_name}
-    {#await Dmart.retrieve_entry(ResourceType.folder, $params.space_name, parent_subpath, shortname, true, true)}
+    {#await Dmart.retrieveEntry({resource_type: ResourceType.folder, space_name: $params.space_name, subpath: parent_subpath, shortname, retrieve_json_payload: true,retrieve_attachments: true, validate_schema: true})}
         <div class="flex flex-col w-full">
             <ListPlaceholder class="m-5" size="lg" style="width: 100vw"/>
         </div>

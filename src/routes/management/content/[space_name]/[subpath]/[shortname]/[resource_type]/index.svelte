@@ -6,7 +6,15 @@
 </script>
 
 {#if $params.space_name && $params.subpath && $params.shortname}
-  {#await Dmart.retrieve_entry(ResourceType[$params.resource_type], $params.space_name, $params.subpath.replaceAll("-", "/"), $params.shortname, true, true, $params.validate_schema !== "false")}
+  {#await Dmart.retrieveEntry({
+     resource_type: ResourceType[$params.resource_type],
+      space_name: $params.space_name,
+     subpath: $params.subpath.replaceAll("-", "/"),
+     shortname: $params.shortname,
+     retrieve_json_payload: true,
+     retrieve_attachments: true,
+     validate_schema: $params.validate_schema !== "false"
+  })}
     <div class="flex flex-col w-full">
       {#each Array(5) as _, i}
         <TextPlaceholder class="m-5" size="lg" style="width: 100vw"/>

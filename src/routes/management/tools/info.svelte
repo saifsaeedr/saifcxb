@@ -13,11 +13,11 @@
     let settings = $state({});
     let manifest = $state({});
     onMount(async()=>{
-        const _settings = await Dmart.get_settings();
+        const _settings = await Dmart.getSettings();
         if(_settings.status === "success") {
             settings = _settings.attributes;
         }
-        const _manifest = await Dmart.get_manifest();
+        const _manifest = await Dmart.getManifest();
         if(_manifest.status === "success") {
             manifest = _manifest.attributes;
         }

@@ -28,13 +28,15 @@
         <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <p onclick={(e)=>handleGoToRole(e, role)} class="text-4xl cursor-pointer">{role}</p>
-        {#await Dmart.retrieve_entry(
-            ResourceType.role,
-            'management',
-            'roles',
-            role,
-            true,
-        ) then _role}
+        {#await Dmart.retrieveEntry({
+           resource_type: ResourceType.role,
+           space_name: 'management',
+           subpath: 'roles',
+           shortname: role,
+            retrieve_json_payload: true,
+            retrieve_attachments: false,
+            validate_schema: true
+        }) then _role}
             <PermissionsExplorer permissions={_role.permissions} />
         {/await}
     {/each}

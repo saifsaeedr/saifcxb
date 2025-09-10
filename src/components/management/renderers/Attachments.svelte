@@ -46,14 +46,14 @@
   async function fetchDataAssetsForAttachments() {
     for (const attachment of filteredAttachments) {
       if (["csv", "parquet", "jsonl"].includes(attachment.resource_type)) {
-        const r = await Dmart.fetchDataAsset(
-          resource_type,
-          attachment.resource_type,
-          space_name,
-          subpath,
-          parent_shortname,
-          `SELECT * FROM '${attachment.shortname}'`
-        );
+        const r = await Dmart.fetchDataAsset({
+            resourceType: resource_type,
+            dataAssetType: attachment.resource_type,
+            spaceName: space_name,
+            subpath: subpath,
+            shortname: parent_shortname,
+            query_string: `SELECT * FROM '${attachment.shortname}'`
+      });
         if (!(r instanceof AxiosError)) {
           attachment.dataAsset = r;
         } else {
@@ -67,26 +67,28 @@
         }
       } else if (attachment.resource_type === "sqlite") {
         const tables = await Dmart.fetchDataAsset(
-          resource_type,
-          attachment.resource_type,
-          space_name,
-          subpath,
-          parent_shortname,
-          "SELECT * FROM temp.information_schema.tables",
-          [attachment.shortname]
+            {
+                resourceType: resource_type,
+                dataAssetType: attachment.resource_type,
+                spaceName: space_name,
+                subpath,
+                shortname: parent_shortname,
+                query_string: "SELECT * FROM temp.information_schema.tables",
+                filter_data_assets: [attachment.shortname]
+            }
         );
         attachment.dataAsset = (
           await Promise.all(
             tables.map(async (table) => {
-              const r = await Dmart.fetchDataAsset(
-                resource_type,
-                attachment.resource_type,
-                space_name,
-                subpath,
-                parent_shortname,
-                `SELECT * FROM '${table.table_name}' LIMIT 10`,
-                [attachment.shortname]
-              );
+              const r = await Dmart.fetchDataAsset({
+                  resourceType: resource_type,
+                  dataAssetType: attachment.resource_type,
+                  spaceName: space_name,
+                  subpath: subpath,
+                  shortname: parent_shortname,
+                  query_string: `SELECT * FROM '${table.table_name}' LIMIT 10`,
+                  filter_data_assets: [attachment.shortname]
+            });
               return r instanceof AxiosError
                 ? null
                 : { table_name: table.table_name, rows: r };
@@ -389,10 +391,10 @@
             {/if}
           </span>
           {#if attachment.resource_type === ResourceType.media}
-            <a class="font-semibold text-lg underline text-primary" href={Dmart.get_attachment_url(
-                attachment.resource_type, space_name, subpath, parent_shortname, attachment.shortname,
-                getFileExtension(attachment.attributes?.payload?.body)
-            )} target="_blank">{attachment.attributes?.displayname?.en || attachment.shortname}</a>
+            <a class="font-semibold text-lg underline text-primary" href={Dmart.getAttachmentUrl({
+                resource_type: attachment.resource_type, space_name, subpath, parent_shortname, shortname: attachment.shortname,
+                ext: getFileExtension(attachment.attributes?.payload?.body)
+            })} target="_blank">{attachment.attributes?.displayname?.en || attachment.shortname}</a>
             {:else}
             <p class="font-semibold text-lg">
               {attachment.attributes?.displayname?.en || attachment.shortname}

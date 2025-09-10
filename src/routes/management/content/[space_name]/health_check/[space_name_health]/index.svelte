@@ -42,7 +42,15 @@
         modalData = { ...err_entry, ...extra };
 
         try {
-            await Dmart.retrieve_entry(modalData.resource_type, $params.space_name, $params.subpath.replaceAll("-", "/"), $params.shortname, false, false,false)
+            await Dmart.retrieveEntry({
+                resource_type: modalData.resource_type,
+                space_name: $params.space_name,
+                subpath: $params.subpath.replaceAll("-", "/"),
+                shortname: $params.shortname,
+                retrieve_json_payload: false,
+                retrieve_attachments: false,
+                validate_schema: false
+            })
             isEntryExist = true
         } catch (error) {
             isEntryExist = false
@@ -50,7 +58,6 @@
 
         open = true;
     }
-    const retrieve_entry = Dmart.retrieve_entry;
 </script>
 
 <Modal bind:open={open} size="lg" class="w-full">
@@ -82,7 +89,7 @@
 
 <div class="mx-2 mt-3 mb-3"></div>
 
-{#await retrieve_entry(ResourceType.content, "management", "/health_check", $params.space_name, true, true)}
+{#await Dmart.retrieveEntry({resource_type: ResourceType.content, space_name: "management", subpath: "/health_check", shortname: $params.space_name, retrieve_json_payload: true, retrieve_attachments: true, validate_schema: true})}
     <div class="flex flex-col w-full">
         <ListPlaceholder class="m-5" size="lg" style="width: 100vw"/>
     </div>

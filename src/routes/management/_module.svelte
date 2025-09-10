@@ -34,7 +34,7 @@
         getSpaces();
     });
 </script>
-{#await Dmart.get_profile()}
+{#await Dmart.getProfile()}
     <div class="flex w-svw h-svh justify-center items-center">
         <Spinner color="blue" size="16" />
     </div>

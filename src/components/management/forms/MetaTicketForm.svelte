@@ -26,7 +26,9 @@
 
 
     async function get_ticket_payload() {
-        ticketPayload = await Dmart.retrieve_entry(ResourceType.content, space_name, "workflows", meta.workflow_shortname, true);
+        ticketPayload = await Dmart.retrieveEntry(
+            {resource_type: ResourceType.content, space_name, subpath: "workflows", shortname: meta.workflow_shortname, retrieve_json_payload: true,retrieve_attachments:false,validate_schema:true}
+        );
         ticketPayload = ticketPayload.payload.body;
 
         if (ticketPayload) {
@@ -66,14 +68,14 @@
     async function progressTicket(e): Promise<{ success: boolean; errorMessage?: string }> {
         e.preventDefault();
         try {
-            await Dmart.progress_ticket(
+            await Dmart.progressTicket({
                 space_name,
                 subpath,
                 shortname,
-                ticket_action,
+                action: ticket_action,
                 resolution,
                 comment,
-            );
+            });
             showToast(Level.info, `Ticket has been updated successfully!`);
             return { success: true };
         } catch (error: any) {

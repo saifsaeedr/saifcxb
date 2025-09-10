@@ -28,13 +28,15 @@
         <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <p onclick={(e)=>handleGoToPermission(e, permission)} class="text-4xl cursor-pointer">{permission}</p>
-        {#await Dmart.retrieve_entry(
-            ResourceType.permission,
-            'management',
-            'permissions',
-            permission,
-            true,
-        ) then _role}
+        {#await Dmart.retrieveEntry({
+            resource_type: ResourceType.permission,
+            space_name: 'management',
+            subpath: 'permissions',
+            shortname: permission,
+            retrieve_json_payload: true,
+            retrieve_attachments: false,
+            validate_schema: true
+        })} then _role}
             <MetaPermissionForm formData={_role} readOnly={true}/>
         {/await}
     {/each}
