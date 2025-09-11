@@ -48,6 +48,7 @@
         moveEntryToTrash,
         saveEntry
     } from "@/utils/entryManagement";
+    import {bulkBucket} from "@/stores/management/bulk_bucket";
 
     $goto
 
@@ -455,7 +456,7 @@
                     </button>
                 </li>
             {/if}
-            {#if canDelete && !isEntryTrash}
+            {#if canDelete && !isEntryTrash && $bulkBucket.length === 0}
                 <li role="presentation">
                     <button
                             class="inline-flex items-center p-4 border-b-2 rounded-t-lg border-transparent hover:text-red-600 hover:border-red-600"

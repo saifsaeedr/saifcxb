@@ -7,7 +7,6 @@
     import {getChildren} from "@/lib/dmart_services";
     import {Button, Card, Checkbox, Input, Label, Select} from 'flowbite-svelte';
     import {FilterOutline, FilterSolid} from 'flowbite-svelte-icons';
-    import Aggregation from "@/components/management/tools/Aggregation.svelte";
     import Prism from "@/components/Prism.svelte";
     import {addDateFilters, createBaseQuery} from "@/utils/routes/queryHelpers";
     import {headers} from "@edraj/tsdmart/dmart.model";
@@ -17,17 +16,17 @@
 
     let spaces = $state([]);
     let space_name: string = $state("");
-    let queryType: QueryType = $state(null);
+    // let queryType: QueryType = $state(null);
     let subpath: string = $state("/");
-    let resource_type: ResourceType = $state(null);
-    let resource_shortnames: string = $state("");
-    let search: string = $state("");
-    let from_date: string = $state("");
-    let to_date: string = $state("");
-    let offset: number = $state(0);
-    let limit: number = $state(DEFAULT_QUERY_LIMIT);
-    let retrieve_attachments: boolean = $state(false);
-    let retrieve_json_payload: boolean = $state(false);
+    // let resource_type: ResourceType = $state(null);
+    // let resource_shortnames: string = $state("");
+    // let search: string = $state("");
+    // let from_date: string = $state("");
+    // let to_date: string = $state("");
+    // let offset: number = $state(0);
+    // let limit: number = $state(DEFAULT_QUERY_LIMIT);
+    // let retrieve_attachments: boolean = $state(false);
+    // let retrieve_json_payload: boolean = $state(false);
 
 
     let response = $state(null);
@@ -55,47 +54,41 @@
     }
 
     async function handleResponse() {
-        if (!space_name || !subpath || !queryType) {
+        if (!space_name || !subpath) {
             return;
         }
 
         const query_request: QueryRequest = {
-            type: queryType,
-            exact_subpath: true,
+            type: QueryType.search,
+            exact_subpath: false,
             ...createBaseQuery({
                 space_name,
                 subpath,
-                resource_type,
-                resource_shortnames,
-                search,
-                offset,
-                limit,
-                retrieve_attachments,
-                retrieve_json_payload,
+                search: '',
+                offset: 0,
+                limit: 1_000_000,
+                retrieve_json_payload: true,
+                retrieve_attachments: true,
             })
         };
-
-        addDateFilters(query_request, from_date, to_date);
 
         response = await Dmart.query(query_request);
     }
 
     async function handleDownload() {
         const body: any = {
-            type: "search",
+            type: QueryType.search,
+            exact_subpath: false,
             ...createBaseQuery({
                 space_name,
                 subpath,
-                resource_type,
-                resource_shortnames,
-                search,
-                offset,
-                limit,
+                search: '',
+                offset: 0,
+                limit: 1_000_000,
                 retrieve_json_payload: true,
+                retrieve_attachments: true,
             })
         };
-
-        addDateFilters(body, from_date, to_date);
 
         try {
             const response = await Dmart.axiosDmartInstance.post(
@@ -136,28 +129,6 @@
     <Card class="min-w-full p-4">
         <div class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-4">
-                <div class="md:col-span-1 flex items-center justify-center">
-                    <button
-                            type="button"
-                            class="text-blue-600 hover:text-blue-800 cursor-pointer"
-                            onclick={() => (isDisplayFilter = !isDisplayFilter)}
-                            aria-label="Toggle filter options"
-                    >
-                        {#if isDisplayFilter}
-                            <FilterSolid size="xl" />
-                        {:else}
-                            <FilterOutline size="xl" />
-                        {/if}
-                    </button>
-                </div>
-                <div class="md:col-span-3">
-                    <Label for="type" class="mb-2">{$_("query_type")}</Label>
-                    <Select id="type" required bind:value={queryType}>
-                        {#each [QueryType.subpath, QueryType.search] as _queryType}
-                            <option value={_queryType}>{_queryType}</option>
-                        {/each}
-                    </Select>
-                </div>
                 <div class="md:col-span-4">
                     <Label for="space_name" class="mb-2">{$_("space_name")}</Label>
                     <Select id="space_name" bind:value={space_name}>
@@ -175,69 +146,11 @@
                         {/each}
                     </Select>
                 </div>
+
             </div>
-
-            {#if isDisplayFilter}
-                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                        <div>
-                            <Label for="resource_type" class="mb-2">{$_("resource_types")}</Label>
-                            <Select id="resource_type" bind:value={resource_type}>
-                                <option value={null}></option>
-                                {#each Object.keys(ResourceType) as type}
-                                    <option value={type}>{type}</option>
-                                {/each}
-                            </Select>
-                        </div>
-                        <div>
-                            <Label for="search" class="mb-2">{$_("search")}</Label>
-                            <Input id="search" type="text" bind:value={search} />
-                        </div>
-                        <div>
-                            <Label for="resource_shortnames" class="mb-2">{$_("shortnames")}</Label>
-                            <Input id="resource_shortnames" type="text" bind:value={resource_shortnames} />
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                        <div>
-                            <Label for="from_date" class="mb-2">{$_("from")}</Label>
-                            <Input id="from_date" type="date" bind:value={from_date} />
-                        </div>
-                        <div>
-                            <Label for="to_date" class="mb-2">{$_("to")}</Label>
-                            <Input id="to_date" type="date" bind:value={to_date} />
-                        </div>
-                        <div class="flex items-end">
-                            <div class="flex items-center gap-2">
-                                <Checkbox id="retrieve_attachments" bind:checked={retrieve_attachments} />
-                                <Label for="retrieve_attachments" class="mb-0">{$_("retrieve_attachments")}</Label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <Label for="limit" class="mb-2">{$_("limit")}</Label>
-                            <Input id="limit" type="number" bind:value={limit} />
-                        </div>
-                        <div>
-                            <Label for="offset" class="mb-2">{$_("offset")}</Label>
-                            <Input id="offset" type="number" bind:value={offset} />
-                        </div>
-                        <div class="flex items-end">
-                            <div class="flex items-center gap-2">
-                                <Checkbox id="retrieve_json_payload" bind:checked={retrieve_json_payload} />
-                                <Label for="retrieve_json_payload" class="mb-0">{$_("retrieve_json_payload")}</Label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            {/if}
-
-            <div class="flex justify-between">
+            <div class="md:col-span-4 mx-auto flex items-end justify-end">
                 <Button onclick={handleResponse} color="blue">{$_("submit")}</Button>
-                <Button color="blue" outline onclick={handleDownload}>{$_("download_zip")}</Button>
+                <Button class="mx-5" color="blue" outline onclick={handleDownload}>{$_("download_zip")}</Button>
             </div>
         </div>
     </Card>
