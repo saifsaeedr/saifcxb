@@ -43,3 +43,35 @@ jobs:
           name: cxb-dist
           path: dist/client/
           retention-days: 1
+
+      - name: Set release variables
+        if: github.ref == 'refs/heads/master'
+        run: |
+          echo "SHORT_SHA=$(echo ${{ github.sha }} | cut -c1-7)" >> $GITHUB_ENV
+          echo "TAG_NAME=build-$(echo ${{ github.sha }} | cut -c1-7)" >> $GITHUB_ENV
+      
+      - name: Create build archive
+        if: github.ref == 'refs/heads/master'
+        run: |
+          cd dist
+          tar -czf ../cxb.tar.gz client/
+      
+      - name: Create Tag
+        if: github.ref == 'refs/heads/master'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag ${{ env.TAG_NAME }}
+          git push origin ${{ env.TAG_NAME }}
+
+      - name: Create Release
+        if: github.ref == 'refs/heads/master'
+        uses: akkuman/gitea-release-action@v1
+        with:
+          tag_name: ${{ env.TAG_NAME }}
+          name: Build ${{ env.SHORT_SHA }}
+          body: |
+            Automated build from commit ${{ env.SHORT_SHA }}
+            Built on: ${{ github.run_id }}
+          files: ./cxb.tar.gz
+  
