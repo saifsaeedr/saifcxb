@@ -50,7 +50,7 @@ jobs:
           tar -czf ../cxb.tar.gz client/
       
       - name: Create Tag
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && env.GITEA_SERVER_URL == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
