@@ -45,19 +45,19 @@ jobs:
           retention-days: 1
 
       - name: Set release variables
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         run: |
           echo "SHORT_SHA=$(echo ${{ github.sha }} | cut -c1-7)" >> $GITHUB_ENV
           echo "TAG_NAME=build-$(echo ${{ github.sha }} | cut -c1-7)" >> $GITHUB_ENV
       
       - name: Create build archive
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         run: |
           cd dist
           tar -czf ../cxb.tar.gz client/
       
       - name: Create Tag
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -65,7 +65,7 @@ jobs:
           git push origin ${{ env.TAG_NAME }}
 
       - name: Create Release
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         uses: akkuman/gitea-release-action@v1
         with:
           tag_name: ${{ env.TAG_NAME }}
