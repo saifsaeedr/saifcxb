@@ -50,7 +50,7 @@ jobs:
           tar -czf ../cxb.tar.gz client/
       
       - name: Create Tag
-        if: github.ref == 'refs/heads/main' && env.GITEA_SERVER_URL == ''
+        if: github.ref == 'refs/heads/main' && env.GITEA_ACTIONS != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -58,7 +58,7 @@ jobs:
           git push origin ${{ env.TAG_NAME }}
 
       - name: Create Release (GitHub)
-        if: github.ref == 'refs/heads/main' && env.GITEA_SERVER_URL == ''
+        if: github.ref == 'refs/heads/main' && env.GITEA_ACTIONS != 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG_NAME }}
@@ -69,7 +69,7 @@ jobs:
           files: ./cxb.tar.gz
       
       - name: Create Release (Gitea)
-        if: github.ref == 'refs/heads/main' && env.GITEA_SERVER_URL != ''
+        if: github.ref == 'refs/heads/main' && env.GITEA_ACTIONS == 'true'
         uses: akkuman/gitea-release-action@v1
         with:
           tag_name: ${{ env.TAG_NAME }}
