@@ -253,10 +253,21 @@
                                                         </Label>
                                                         
                                                         {#if itemProperty.type === 'string'}
-                                                            <Input 
-                                                                id={`${propName}-${index}-${itemPropName}`} 
-                                                                bind:value={item[itemPropName]}
-                                                            />
+                                                            {#if itemProperty.enum}
+                                                                <Select 
+                                                                    id={`${propName}-${index}-${itemPropName}`} 
+                                                                    bind:value={item[itemPropName]}
+                                                                >
+                                                                    {#each itemProperty.enum as option}
+                                                                        <option value={option}>{option}</option>
+                                                                    {/each}
+                                                                </Select>
+                                                            {:else}
+                                                                <Input 
+                                                                    id={`${propName}-${index}-${itemPropName}`} 
+                                                                    bind:value={item[itemPropName]}
+                                                                />
+                                                            {/if}
                                                         {:else if itemProperty.type === 'number' || itemProperty.type === 'integer'}
                                                             <Input 
                                                                 id={`${propName}-${index}-${itemPropName}`} 
@@ -274,7 +285,15 @@
                                             </div>
                                         {:else}
                                             {#if property.items.type === 'string'}
-                                                <Input bind:value={content[propName][index]} />
+                                                {#if property.items.enum}
+                                                    <Select bind:value={content[propName][index]}>
+                                                        {#each property.items.enum as option}
+                                                            <option value={option}>{option}</option>
+                                                        {/each}
+                                                    </Select>
+                                                {:else}
+                                                    <Input bind:value={content[propName][index]} />
+                                                {/if}
                                             {:else if property.items.type === 'number' || property.items.type === 'integer'}
                                                 <Input type="number" bind:value={content[propName][index]} />
                                             {:else if property.items.type === 'boolean'}
