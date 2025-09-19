@@ -36,7 +36,8 @@
         actions: formData.actions || [],
         conditions: formData.conditions || [],
         restricted_fields: formData.restricted_fields || [],
-        allowed_fields_values: formData.allowed_fields_values || {}
+        allowed_fields_values: formData.allowed_fields_values || {},
+        filter_fields_values: formData.filter_fields_values || ''
     };
 
     const resourceTypeOptions = Object.keys(ResourceType).map(key => ({
@@ -497,6 +498,25 @@
                                 <Button size="sm" onclick={saveJsonEditor}>Apply Changes</Button>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </AccordionItem>
+
+            <AccordionItem>
+                {#snippet header()}
+                    <span>
+                        Filter Fields Values
+                    </span>
+                {/snippet}
+                <div class="p-4 space-y-4">
+                    <div class="mb-4">
+                        <Label>Filter Fields Values</Label>
+                        <Helper class="mb-2">Optional string to filter field values</Helper>
+                        <Input
+                            placeholder="Enter filter fields values"
+                            bind:value={formData.filter_fields_values}
+                            disabled={readOnly}
+                        />
                     </div>
                 </div>
             </AccordionItem>
