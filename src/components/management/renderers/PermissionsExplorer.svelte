@@ -36,7 +36,7 @@
             retrieve_json_payload: true,
             retrieve_attachments: false,
             validate_schema: true
-        })} then _role}
+        }) then _role}
             <MetaPermissionForm formData={_role} readOnly={true}/>
         {/await}
     {/each}
