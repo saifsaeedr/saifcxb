@@ -34,7 +34,7 @@ export async function getAvatar(shortname: string) {
     );
 }
 
-export async function getSpaces(ignoreFilter = false): Promise<ApiQueryResponse> {
+export async function getSpaces(): Promise<ApiQueryResponse> {
     const _spaces: any = await Dmart.query({
         type: QueryType.spaces,
         space_name: "management",
@@ -42,9 +42,6 @@ export async function getSpaces(ignoreFilter = false): Promise<ApiQueryResponse>
         search: "",
         limit: 100,
     });
-    if (ignoreFilter === false) {
-        _spaces.records = _spaces.records.filter(e => !e.attributes.hide_space)
-    }
     _spaces.records = _spaces.records.map(e => {
         if (e.attributes.ordinal === null) {
             e.attributes.ordinal = 9999;
