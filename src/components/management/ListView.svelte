@@ -143,7 +143,7 @@
       }
     }
 
-    if(query.type && query.search){
+    if(query?.type && query?.search){
       _search += ` ${query.search.trim()}`;
     }
 
