@@ -514,6 +514,7 @@
                     folderColumns={entry?.payload?.body?.index_attributes ?? null}
                     sort_by={entry?.payload?.body?.sort_by ?? null}
                     sort_order={entry?.payload?.body?.sort_type ?? null}
+                    query={entry?.payload?.body?.query ?? null}
                     {canDelete}
                     exact_subpath={getExactSubpathValue(space_name, subpath)}
                 />

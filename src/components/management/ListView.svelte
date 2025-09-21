@@ -41,6 +41,7 @@
     folderColumns = $bindable(null),
     sort_by = $bindable(null),
     sort_order = $bindable(null),
+    query = $bindable(null),
     is_clickable = $bindable(true),
     canDelete = $bindable(false),
     exact_subpath = $bindable(true),
@@ -53,6 +54,7 @@
     folderColumns?: any,
     sort_by?: string,
     sort_order?: string,
+    query?: any,
     is_clickable?: boolean,
     canDelete?: boolean,
     exact_subpath?: boolean,
@@ -139,6 +141,10 @@
       if(hideFolders.length){
         _search += ` -@shortname:${hideFolders.join('|')}`;
       }
+    }
+
+    if(query.type && query.search){
+      _search += ` ${query.search.trim()}`;
     }
 
     queryObject = {
