@@ -423,6 +423,11 @@
                             <Label for="pdfFile">PDF File</Label>
                             <Fileupload id="pdfFile" type="file" accept="application/pdf" clearable bind:files={payloadFiles} />
                         </div>
+                    {:else if contentType === ContentType.apk}
+                        <div>
+                            <Label for="apkFile">APK File</Label>
+                            <Fileupload id="apkFile" type="file" accept=".apk" clearable bind:files={payloadFiles} />
+                        </div>
                     {:else if contentType === ContentType.audio}
                         <div>
                             <Label for="audioFile">Audio File</Label>
