@@ -89,7 +89,7 @@
             );
 
             if (response.status === "success") {
-                if(response?.attributes?.failed_shortnames){
+                if((response?.attributes?.failed_shortnames ?? []).length !== 0){
                     showToast(Level.warn, "Some entries failed to upload");
                     responseError = response.attributes.failed_shortnames
                 } else {
