@@ -3,6 +3,7 @@
     import {Dmart, QueryType, ResourceType} from "@edraj/tsdmart";
     import {Level, showToast} from "@/utils/toast";
     import {currentListView} from "@/stores/global";
+    import Prism from "@/components/Prism.svelte";
 
     let {
         space_name,
@@ -20,6 +21,7 @@
     let isUploading = $state(false);
     let resourceTypeError = $state(false);
     let schemaError = $state(false);
+    let responseError = $state(null);
     let isUpdate = $state(false);
 
     function parseQuerySchemaResponse(schemas){
@@ -87,9 +89,14 @@
             );
 
             if (response.status === "success") {
-                showToast(Level.info, "CSV uploaded successfully");
-                await $currentListView.fetchPageRecords();
-                isOpen = false;
+                if(response?.attributes?.failed_shortnames){
+                    showToast(Level.warn, "Some entries failed to upload");
+                    responseError = response.attributes.failed_shortnames
+                } else {
+                    showToast(Level.info, "CSV uploaded successfully");
+                    await $currentListView.fetchPageRecords();
+                    isOpen = false;
+                }
             } else {
                 showToast(Level.warn, "Failed to upload CSV");
             }
@@ -175,6 +182,13 @@
                 </p>
             </div>
         </Label>
+
+        {#if responseError}
+            <div class="mt-4 p-4 border border-red-300 bg-red-50 rounded">
+                <h4 class="text-red-800 font-semibold mb-2">Some entries failed to upload:</h4>
+                <Prism code={responseError} />
+            </div>
+        {/if}
     </div>
 
     {#snippet footer()}
