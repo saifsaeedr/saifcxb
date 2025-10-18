@@ -4,7 +4,7 @@
     import {signin} from "@/stores/user";
     import {_} from "@/i18n";
 
-    let username: string;
+  let username: string;
   let password: string;
   let errorMessage: string = $state(null);
   let showPassword: boolean = $state(false);
@@ -16,8 +16,8 @@
       isLoginLoading = false;
     try {
         isLoginLoading = true;
-      await signin(username, password);
-      window.location.reload();
+        await signin(username, password);
+        window.location.reload();
     } catch (error) {
         errorMessage = error.response?.data?.error?.message ?? "Something went wrong, please try again.";
     }

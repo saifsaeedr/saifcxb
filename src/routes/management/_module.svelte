@@ -19,7 +19,6 @@
         baseURL: website.backend,
         withCredentials: true,
         timeout: 30000,
-
     });
     dmartAxios.interceptors.response.use((request) => {
         return request;
@@ -30,10 +29,9 @@
         return Promise.reject(error);
     });
     Dmart.setAxiosInstance(dmartAxios);
-    onMount(() => {
-        getSpaces();
-    });
+    getSpaces();
 </script>
+
 {#await Dmart.getProfile()}
     <div class="flex w-svw h-svh justify-center items-center">
         <Spinner color="blue" size="16" />
