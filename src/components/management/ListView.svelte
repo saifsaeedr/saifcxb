@@ -258,17 +258,17 @@
         );
     }
 
-  $effect(() => {
-    if (
-      old_search !== $searchListView &&
-      type !== QueryType.history &&
-      objectDatatable
-    ) {
-      untrack(()=>{
-        fetchPageRecords(true);
-      });
-    }
-  });
+  // $effect(() => {
+  //   if (
+  //     old_search !== $searchListView &&
+  //     type !== QueryType.history &&
+  //     objectDatatable
+  //   ) {
+  //     untrack(()=>{
+  //       fetchPageRecords(true);
+  //     });
+  //   }
+  // });
 
   $effect(() => {
     if (objectDatatable) {
@@ -289,7 +289,7 @@
         });
 
         untrack(()=>{
-          fetchPageRecords(true, {
+          fetchPageRecordsPromise = fetchPageRecords(true, {
             sort_by: objectDatatable.stringSortBy.toString(),
             sort_type: objectDatatable.stringSortOrder,
           });
@@ -306,7 +306,8 @@
               localStorage.setItem("rowPerPage", numberRowsPerPage.toString());
           }
           (async() => {
-              await fetchPageRecords(true);
+              fetchPageRecordsPromise = fetchPageRecords(true,{});
+              await fetchPageRecordsPromise;
               handleAllBulk(null, isAllBulkChecked);
           })();
       }
@@ -315,7 +316,8 @@
           setQueryParam({page: objectDatatable.numberActivePage.toString()});
           numberActivePage = objectDatatable.numberActivePage;
           (async() => {
-              await fetchPageRecords(false);
+              fetchPageRecordsPromise = fetchPageRecords(false,{});
+              await fetchPageRecordsPromise;
               handleAllBulk(null, false);
           })();
       }
@@ -399,6 +401,13 @@
       });
     }
   })
+
+  let fetchPageRecordsPromise = $state(null);
+  $effect(() => {
+    if (!fetchPageRecordsPromise) {
+      fetchPageRecordsPromise = fetchPageRecords(true, {});
+    }
+  });
 </script>
 
 <Modal
@@ -439,7 +448,7 @@
 {/if}
 
 
-{#await fetchPageRecords()}
+{#await fetchPageRecordsPromise}
   <div class="flex flex-col w-full">
     <ListPlaceholder class="m-5" size="lg" style="width: 100vw"/>
   </div>
@@ -508,10 +517,7 @@
             </TableBody>
           </Table>
           <div class="flex flex-col md:flex-row justify-between items-center mt-4">
-            <RowsPerPage
-                    bind:propDatatable={objectDatatable}
-                    class="form-select form-select-sm w-auto"
-            >
+            <RowsPerPage bind:propDatatable={objectDatatable} class="form-select form-select-sm w-auto">
               <option value="15">15</option>
               <option value="30">30</option>
               <option value="50">50</option>

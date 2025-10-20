@@ -117,7 +117,6 @@ async function handleSearch(e){
         delete $params.search;
         $goto('$leaf', $params);
     }
-    await $currentListView.fetchPageRecords();
 }
 
 
