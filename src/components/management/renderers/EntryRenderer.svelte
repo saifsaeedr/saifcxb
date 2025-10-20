@@ -210,8 +210,8 @@
                     validate_schema: true
                 });
                 const children = await getChildren(space_name, getParentPath(subpath), DEFAULT_RECORDS_LIMIT, 0, [ResourceType.folder]);
-                $spaceChildren.set(`${space_name}:/${getParentPath(subpath)}`.replaceAll('//', '/'), children.records || []);
-                $spaceChildren = $spaceChildren;
+                $spaceChildren.data.set(`${space_name}:/${getParentPath(subpath)}`.replaceAll('//', '/'), children.records || []);
+                $spaceChildren.data = structuredClone($spaceChildren.data)
             }
             await $currentListView.fetchPageRecords();
         } else {

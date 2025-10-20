@@ -16,21 +16,22 @@
 
 
     let expandedSpaces = $state(new Set());
-
-    export async function loadChildren(spaceName, subpath = "/") {
+    $spaceChildren.refresh = loadChildren;
+    export async function loadChildren(spaceName, subpath = "/", invalidate=false) {
         const cacheKey = `${spaceName}:${subpath}`;
 
-        if (!$spaceChildren.has(cacheKey)) {
+        if (invalidate || !$spaceChildren.data.has(cacheKey)) {
             try {
                 const children = await getChildren(spaceName, subpath, 50, 0, [ResourceType.folder]);
 
-                $spaceChildren.set(cacheKey, children.records || []);
+                $spaceChildren.data.set(cacheKey, children.records || []);
             } catch (error) {
                 console.error(`Failed to load children for ${spaceName}${subpath}:`, error);
-                $spaceChildren.set(cacheKey, []);
+                $spaceChildren.data.set(cacheKey, []);
             }
         }
-        return $spaceChildren.get(cacheKey) || [];
+        $spaceChildren.data = $state.snapshot($spaceChildren.data);
+        return $spaceChildren.data.get(cacheKey) || [];
     }
 
     async function toggleExpanded(spaceName, subpath = "/", forceExpand = null) {
@@ -55,7 +56,7 @@
     }
 
     function getChildrenForSpace(spaceName, subpath = "/") {
-        return $spaceChildren.get(`${spaceName}:${subpath}`) || [];
+        return $spaceChildren.data.get(`${spaceName}:${subpath}`) || [];
     }
 
 
@@ -197,7 +198,7 @@
         }
     });
 
-    loadChildren($params.space_name)
+    loadChildren($params.space_name);
 </script>
 
 <Sidebar position="static" class="h-full">
@@ -213,13 +214,8 @@
                 </div>
             {/snippet}
         </SidebarItem>
-        {#await loadChildren($params.space_name)}
-            <div class="ml-6">
-                <ListPlaceholder />
-            </div>
-        {:then children}
-            {#each $spaceChildren.get(`${$params.space_name}:/`) as child (child.shortname)}
-                <SpacesSubpathItemsSidebar
+        {#each $spaceChildren.data.get(`${$params.space_name}:/`) as child (child.shortname)}
+            <SpacesSubpathItemsSidebar
                     spaceName={$params.space_name}
                     parentPath="/"
                     item={child}
@@ -229,9 +225,8 @@
                     {toggleExpanded}
                     {isExpanded}
                     {getChildrenForSpace}
-                />
-            {/each}
-        {/await}
+            />
+        {/each}
     </SidebarGroup>
 </Sidebar>
 

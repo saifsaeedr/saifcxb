@@ -3,7 +3,10 @@ import {ResourceType} from "@edraj/tsdmart";
 
 export const currentEntry = writable(null);
 export const currentListView = writable(null);
-export const spaceChildren = writable(new Map());
+export const spaceChildren = writable({
+    data: new Map(),
+    refresh: null,
+});
 
 export const resourceTypeWithNoPayload = [
     ResourceType.role,

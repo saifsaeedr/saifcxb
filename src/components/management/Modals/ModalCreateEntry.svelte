@@ -8,7 +8,7 @@
     import MetaForm from "@/components/management/forms/MetaForm.svelte";
     import MetaUserForm from "@/components/management/forms/MetaUserForm.svelte";
     import {jsonEditorContentParser} from "@/utils/jsonEditor";
-    import {currentEntry, currentListView, InputMode, resourcesWithFormAndJson,} from "@/stores/global";
+    import {currentEntry, currentListView, InputMode, resourcesWithFormAndJson, spaceChildren,} from "@/stores/global";
     import MetaRoleForm from "@/components/management/forms/MetaRoleForm.svelte";
     import MetaPermissionForm from "@/components/management/forms/MetaPermissionForm.svelte";
     import {Level, showToast} from "@/utils/toast";
@@ -265,6 +265,9 @@
                 return;
             }
             await $currentListView.fetchPageRecords();
+            if(selectedResourceType === ResourceType.folder){
+                $spaceChildren.refresh(space_name, subpath, true);
+            }
             isOpen = false;
             showToast(Level.info, "Entry created successfully.");
         } catch (e) {

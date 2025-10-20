@@ -64,6 +64,8 @@
     function isCurrentPath() {
         return `/${$activeRoute.params.subpath}` === getCurrentPath();
     }
+
+    loadChildren(spaceName, getCurrentPath())
 </script>
 
 <SidebarItem
@@ -93,23 +95,17 @@
 </SidebarItem>
 
 {#if getIsExpanded()}
-    {#await loadChildren(spaceName, getCurrentPath())}
-        <div style="margin-left: {(depth + 1) * 20}px;">
-            <ListPlaceholder />
-        </div>
-    {:then children}
-        {#each $spaceChildren.get(`${spaceName}:${getCurrentPath()}`) as child (child.shortname)}
-            <SpacesSubpathItemsSidebar
-                {spaceName}
-                parentPath={getCurrentPath()}
-                item={child}
-                depth={depth + 1}
-                {expandedSpaces}
-                {loadChildren}
-                {toggleExpanded}
-                {isExpanded}
-                {getChildrenForSpace}
-            />
-        {/each}
-    {/await}
+    {#each $spaceChildren.data.get(`${spaceName}:${getCurrentPath()}`) as child (child.shortname)}
+        <SpacesSubpathItemsSidebar
+            {spaceName}
+            parentPath={getCurrentPath()}
+            item={child}
+            depth={depth + 1}
+            {expandedSpaces}
+            {loadChildren}
+            {toggleExpanded}
+            {isExpanded}
+            {getChildrenForSpace}
+        />
+    {/each}
 {/if}
