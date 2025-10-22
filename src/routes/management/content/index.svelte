@@ -77,7 +77,7 @@
                     displayname: spaceFormData.displayname,
                     description: spaceFormData.description
                 };
-                await Dmart.space({
+                await Dmart.request({
                     space_name: spaceFormData.shortname.trim(),
                     request_type: RequestType.create,
                     records: [

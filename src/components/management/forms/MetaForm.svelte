@@ -61,10 +61,12 @@
     let newShortname = $state("");
     let isUpdatingShortname = $state(false);
     let shortnameUpdateError = $state(null);
+
     function handleShortnameModalUpdate() {
         newShortname = formData.shortname;
         isShortnameUpdateOpen = true;
     }
+
     async function updateShortname() {
         if (!newShortname || newShortname === formData.shortname) return;
         if (!newShortname.match(/^[a-zA-Z0-9_]+$/)) {
@@ -82,12 +84,18 @@
             let newSubpath = resourceType === ResourceType.folder
                 ? ($params.subpath.split("-").slice(0, -1).join("/") || '/')
                 : $params.subpath;
+
+            if(resourceType === ResourceType.space){
+                newSubpath = '/';
+            }
+
             newSubpath = newSubpath.replaceAll("-", "/");
+
             const moveAttrb = {
                 src_space_name: $params.space_name,
                 src_subpath: newSubpath,
                 src_shortname: formData.shortname,
-                dest_space_name: $params.space_name,
+                dest_space_name: resourceType === ResourceType.space ? newShortname : $params.space_name,
                 dest_subpath: newSubpath,
                 dest_shortname: newShortname,
             };
@@ -110,7 +118,7 @@
                 space_name: $params.space_name,
             }
             if (resourceType === ResourceType.space) {
-                url += '/[space_name]';
+                window.location.href = newShortname;
             } else {
                 if(resourceType === ResourceType.folder) {
                     url += '/[space_name]/[subpath]';
