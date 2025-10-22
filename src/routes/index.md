@@ -1,5 +1,5 @@
 <script lang="ts">
-import {StarSolid,FolderSolid,BriefcaseSolid,LayersSolid} from 'flowbite-svelte-icons';
+import {StarSolid,FolderSolid,BriefcaseSolid,LayersSolid,CubeSolid} from 'flowbite-svelte-icons';
 </script>
 <div class="prose">
 <div class="flex flex-row" style="width: 98vw">
@@ -31,6 +31,14 @@ import {StarSolid,FolderSolid,BriefcaseSolid,LayersSolid} from 'flowbite-svelte-
 - Entries are represented using file-based Json that is optionally schema-enabled
 - Operational store that can be reconstructed from the file-based data.
 
+----
+
+# <span class="flex"><CubeSolid class="mx-2" size="xl"/> Drivers</span>
+
+- Python: [pydmart](https://pypi.org/project/pydmart/)
+- Flutter/Dart: [dmart](https://pub.dev/packages/dmart)
+- Typescript: [@edraj/tsdmart](https://www.npmjs.com/package/@edraj/tsdmart)
+
 </div>
 <div class="flex-col p-6">
 
@@ -57,10 +65,14 @@ One initial category of usecases targets organizations and individuals to establ
 - System/User level OS service management : Systemd.
 - Reverse-proxy : Caddy (with automatic SSL/Let's encrypt integration)
 
+----
+
 ## Frontend
 
 - Single-Page-Application : Svelte with Typescript (compiled as static files)
 - CSS/UI framework : Flowbite with Tailwind and full RTL support
+
+----
 
 ## High-quality code
 
