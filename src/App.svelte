@@ -48,9 +48,10 @@
       routes: routes,
       urlRewrite: {
         toInternal: (url) => {
-          url = url.replace(`/${prefix}`, "");
+          if(url.startsWith(`/${prefix}`)){
+              url = url.replace(`/${prefix}`, "");
+          }
           url = url === "" ? "/" : url;
-
           if (url.startsWith("/management")){
             return url;
           }
