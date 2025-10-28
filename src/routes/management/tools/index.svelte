@@ -3,9 +3,11 @@
     import {CalendarMonthOutline, InfoCircleOutline, SearchOutline, FileImportOutline, FileExportOutline} from 'flowbite-svelte-icons';
     import {goto} from "@roxi/routify";
     $goto
+    let gitHash = import.meta.env.VITE_GIT_HASH ?? "N/A";
 </script>
 
 <div class="container mx-auto p-8">
+    <p class="text-2xl mb-5">HASH: {gitHash}</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card class="p-4 hover:shadow-lg transition-shadow cursor-pointer"
               onclick={()=>$goto('/management/tools/info')}

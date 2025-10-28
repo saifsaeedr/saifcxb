@@ -10,12 +10,23 @@ import * as path from "path";
 import plantuml from "@akebifiky/remark-simple-plantuml";
 import svelteMd from "vite-plugin-svelte-md";
 import tailwindcss from "@tailwindcss/vite"
+import {execSync} from "node:child_process";
 
 const production = process.env.NODE_ENV === "production";
+const gitHash = (() => {
+  try {
+    return execSync("git rev-parse --short HEAD").toString().trim();
+  } catch {
+    return "unknown";
+  }
+})();
 
 export default defineConfig({
   base: "/cxb",  // "/"
   clearScreen: false,
+  define: {
+    'import.meta.env.VITE_GIT_HASH': JSON.stringify(gitHash),
+  },
   resolve: {
     alias: {
       "@": process.cwd() + "/src",
