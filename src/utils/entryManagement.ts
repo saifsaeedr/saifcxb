@@ -42,7 +42,7 @@ export async function saveEntry(
         };
     }
 
-    if (resource_type === ResourceType.user && content.password.startsWith("$argon2id")) {
+    if (resource_type === ResourceType.user && (content.password.startsWith("$argon2id")||content.password==='')) {
         delete content.password;
     }
 

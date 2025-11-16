@@ -1,6 +1,6 @@
 <script lang="ts">
     import {Button, Checkbox, Input, Label, Modal} from "flowbite-svelte";
-    import {Dmart} from "@edraj/tsdmart";
+    import {Dmart, QueryType} from "@edraj/tsdmart";
     import downloadFile from "@/utils/downloadFile";
     import {Level, showToast} from "@/utils/toast";
     import {currentListView} from "@/stores/global";
@@ -35,6 +35,15 @@
                 query.limit = 1_000_000;
                 delete query.from_date;
                 delete query.to_date;
+            }
+            if(!query.space_name) {
+                query.space_name = space_name;
+            }
+            if(!query.subpath) {
+                query.subpath = subpath;
+            }
+            if(!query.type) {
+                query.type = QueryType.search;
             }
 
             const data = await Dmart.csv(query);
