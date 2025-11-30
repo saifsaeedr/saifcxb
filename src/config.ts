@@ -7,6 +7,7 @@ interface WebsiteConfig {
   default_language: string;
   languages: Record<string, string>;
   backend: string;
+  backend_timeout: number;
   websocket?: string;
 }
 
@@ -30,7 +31,8 @@ const loadConfig = async (): Promise<WebsiteConfig> => {
       default_language: "ar",
       languages: { ar: "العربية", en: "English" },
       backend: "http://localhost:8282",
-      websocket: "ws://0.0.0.0:8484/ws"
+      websocket: "ws://0.0.0.0:8484/ws",
+      backend_timeout:30000
     };
   }
 };
@@ -44,7 +46,8 @@ export let website: WebsiteConfig = {
   default_language: "ar",
   languages: { ar: "العربية", en: "English" },
   backend: "http://localhost:8282",
-  websocket: "ws://0.0.0.0:8484/ws"
+  websocket: "ws://0.0.0.0:8484/ws",
+    backend_timeout: 30000
 };
 
 loadConfig().then(config => {
