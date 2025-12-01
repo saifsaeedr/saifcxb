@@ -47,7 +47,7 @@ export let website: WebsiteConfig = {
   languages: { ar: "العربية", en: "English" },
   backend: "http://localhost:8282",
   websocket: "ws://0.0.0.0:8484/ws",
-    backend_timeout: 30000
+  backend_timeout: 30000
 };
 
 loadConfig().then(config => {
