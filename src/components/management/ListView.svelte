@@ -128,7 +128,7 @@
 
   let old_search = "";
   let queryObject: any = {};
-  async function fetchPageRecords(isSetPage = true, requestExtra = {}) {
+  async function fetchPageRecords(isSetPage = true, requestExtra = {}, fetchTotal = true) {
     let _search = $searchListView;
 
     if(subpath==="/") {
@@ -161,13 +161,18 @@
               (objectDatatable.numberActivePage - 1),
       search: _search.trim(),
       ...requestExtra,
-      retrieve_json_payload: true
+      retrieve_json_payload: true,
+      retrieve_total: fetchTotal || total === null,
     }
 
     const resp = await Dmart.query(queryObject, scope);
 
     old_search = $searchListView;
-    total = resp.attributes.total;
+    if (fetchTotal || total === null){
+        total = resp.attributes.total;
+    } else {
+        total = parseInt(total.toString());
+    }
     objectDatatable.arrayRawData = resp.records;
     if (isSetPage) {
       if (objectDatatable.arrayRawData.length === 0) {
@@ -258,18 +263,6 @@
         );
     }
 
-  // $effect(() => {
-  //   if (
-  //     old_search !== $searchListView &&
-  //     type !== QueryType.history &&
-  //     objectDatatable
-  //   ) {
-  //     untrack(()=>{
-  //       fetchPageRecords(true);
-  //     });
-  //   }
-  // });
-
   $effect(() => {
     if (objectDatatable) {
       if (
@@ -292,7 +285,7 @@
           fetchPageRecordsPromise = fetchPageRecords(true, {
             sort_by: objectDatatable.stringSortBy.toString(),
             sort_type: objectDatatable.stringSortOrder,
-          });
+          }, false);
         });
         sort = structuredClone(x);
       }
@@ -306,22 +299,24 @@
               localStorage.setItem("rowPerPage", numberRowsPerPage.toString());
           }
           (async() => {
-              fetchPageRecordsPromise = fetchPageRecords(true,{});
+              fetchPageRecordsPromise = fetchPageRecords(true,{},false);
               await fetchPageRecordsPromise;
               handleAllBulk(null, isAllBulkChecked);
           })();
       }
+  });
 
+  $effect(() => {
       if (objectDatatable.numberActivePage !== numberActivePage) {
           setQueryParam({page: objectDatatable.numberActivePage.toString()});
-          numberActivePage = objectDatatable.numberActivePage;
-          (async() => {
-              fetchPageRecordsPromise = fetchPageRecords(false,{});
-              await fetchPageRecordsPromise;
-              handleAllBulk(null, false);
-          })();
+          // numberActivePage = objectDatatable.numberActivePage;
+          // (async() => {
+          //     fetchPageRecordsPromise = fetchPageRecords(false,{},false);
+          //     await fetchPageRecordsPromise;
+          //     handleAllBulk(null, false);
+          // })();
       }
-  });
+  })
 
   const toggleModal = () => {
       open = !open;
