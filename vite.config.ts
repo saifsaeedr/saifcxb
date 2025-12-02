@@ -65,11 +65,18 @@ export default defineConfig({
         })
       ],
       onwarn: (warning, defaultHandler) => {
+        const ignoredWarnings = [
+                    'non_reactive_update',
+                    'state_referenced_locally',
+                    'element_invalid_self_closing_tag',
+                    'event_directive_deprecated'
+                ];
         // Ignore a11y_click_events_have_key_events warning from sveltestrap
         if (
             warning.code?.startsWith("a11y") ||
             // warning.filename?.startsWith("/node_modules/svelte-jsoneditor")
-            warning.filename?.startsWith("/node_modules")
+            warning.filename?.startsWith("/node_modules") ||
+            ignoredWarnings.includes(warning.code)
         )
           return;
         if (typeof defaultHandler != "undefined") defaultHandler(warning);
