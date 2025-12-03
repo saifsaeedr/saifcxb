@@ -1,6 +1,6 @@
 <script lang="ts">
     import {Engine, functionCreateDatatable, Pagination, RowsPerPage, Sort,} from "svelte-datatables-net";
-    import {Dmart, QueryType, SortyType} from "@edraj/tsdmart";
+    import {Dmart, type QueryRequest, QueryType, SortyType} from "@edraj/tsdmart";
     import cols from "@/utils/jsons/list_cols.json";
     import {searchListView} from "@/stores/management/triggers";
     import Prism from "@/components/Prism.svelte";
@@ -28,6 +28,7 @@
     import {currentListView} from "@/stores/global";
     import {untrack} from "svelte";
     import {getRowsPerPageSetting, getValueByPath} from "@/utils/listViewUtils";
+    import {website} from "@/config";
 
     $goto
 
@@ -124,11 +125,27 @@
   function setNumberOfPages() {
     propNumberOfPages = Math.ceil(total / numberRowsPerPage);
     localStorage.setItem("rowPerPage", numberRowsPerPage.toString());
+    if(website.delay_total_count){
+        objectDatatable.numberRowsPerPage = numberRowsPerPage;
+    }
   }
 
   let old_search = "";
   let queryObject: any = {};
-  async function fetchPageRecords(isSetPage = true, requestExtra = {}, fetchTotal = true) {
+
+  async function fetchPageRecordsTotal(query: QueryRequest) {
+      query.type = QueryType.counters;
+      query.retrieve_total = true;
+      const resp = await Dmart.query(query, scope);
+      total = resp.attributes.total;
+      objectDatatable.arrayRawData = [...objectDatatable.arrayRawData]
+      setNumberOfPages();
+  }
+
+  let isFetching = $state(false);
+  async function fetchPageRecords(isSetPage = true, requestExtra = {}) {
+    const delayTotalCount = website.delay_total_count === true || website.delay_total_count !== undefined;
+    isFetching = true;
     let _search = $searchListView;
 
     if(subpath==="/") {
@@ -162,25 +179,30 @@
       search: _search.trim(),
       ...requestExtra,
       retrieve_json_payload: true,
-      retrieve_total: fetchTotal || total === null,
+      retrieve_total: !delayTotalCount,
     }
-
     const resp = await Dmart.query(queryObject, scope);
-
+    if(delayTotalCount){
+        fetchPageRecordsTotal(queryObject);
+    }
+      console.log(delayTotalCount)
     old_search = $searchListView;
-    if (fetchTotal || total === null){
+    if (delayTotalCount === false){
         total = resp.attributes.total;
     } else {
-        total = parseInt(total.toString());
+        total = -1;
     }
     objectDatatable.arrayRawData = resp.records;
     if (isSetPage) {
       if (objectDatatable.arrayRawData.length === 0) {
         propNumberOfPages = 0;
       } else {
-        setNumberOfPages();
+          if(delayTotalCount === false){
+              setNumberOfPages();
+          }
       }
     }
+   isFetching = false;
   }
 
   let modalData: any = $state({});
@@ -282,10 +304,10 @@
         });
 
         untrack(()=>{
-          fetchPageRecordsPromise = fetchPageRecords(true, {
+          fetchPageRecords(true, {
             sort_by: objectDatatable.stringSortBy.toString(),
             sort_type: objectDatatable.stringSortOrder,
-          }, false);
+          });
         });
         sort = structuredClone(x);
       }
@@ -299,8 +321,7 @@
               localStorage.setItem("rowPerPage", numberRowsPerPage.toString());
           }
           (async() => {
-              fetchPageRecordsPromise = fetchPageRecords(true,{},false);
-              await fetchPageRecordsPromise;
+              await fetchPageRecords(true, {});
               handleAllBulk(null, isAllBulkChecked);
           })();
       }
@@ -308,11 +329,10 @@
 
   $effect(() => {
       if (objectDatatable.numberActivePage !== numberActivePage) {
-          setQueryParam({page: objectDatatable.numberActivePage.toString()});
+          setQueryParam({...$params, page: objectDatatable.numberActivePage.toString()});
           // numberActivePage = objectDatatable.numberActivePage;
           // (async() => {
-          //     fetchPageRecordsPromise = fetchPageRecords(false,{},false);
-          //     await fetchPageRecordsPromise;
+          //     await fetchPageRecords(false,{},false);
           //     handleAllBulk(null, false);
           // })();
       }
@@ -397,12 +417,7 @@
     }
   })
 
-  let fetchPageRecordsPromise = $state(null);
-  $effect(() => {
-    if (!fetchPageRecordsPromise) {
-      fetchPageRecordsPromise = fetchPageRecords(true, {});
-    }
-  });
+  fetchPageRecords(true, {});
 </script>
 
 <Modal
@@ -443,11 +458,11 @@
 {/if}
 
 
-{#await fetchPageRecordsPromise}
+{#if isFetching}
   <div class="flex flex-col w-full">
     <ListPlaceholder class="m-5" size="lg" style="width: 100vw"/>
   </div>
-{:then _}
+{:else}
   <div class="w-full">
     {#if total === null}
       <ListPlaceholder class="m-5" size="lg" style="width: 100vw"/>
@@ -521,15 +536,17 @@
             <p class="text-sm text-gray-600">
               Showing {paginationBottomInfoFrom} to {paginationBottomInfoTo} of {total} entries
             </p>
-            <Pagination
-                bind:propDatatable={objectDatatable}
-                bind:propNumberOfPages
-                maxPageDisplay={5}
-                propSize="default"
-            />
+              {#key propNumberOfPages}
+                <Pagination
+                    bind:propDatatable={objectDatatable}
+                    bind:propNumberOfPages
+                    maxPageDisplay={5}
+                    propSize="default"
+                />
+              {/key}
           </div>
         {/if}
       </div>
     {/if}
   </div>
-{/await}
+{/if}
