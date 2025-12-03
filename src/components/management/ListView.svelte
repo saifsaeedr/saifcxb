@@ -144,7 +144,8 @@
 
   let isFetching = $state(false);
   async function fetchPageRecords(isSetPage = true, requestExtra = {}) {
-    const delayTotalCount = website.delay_total_count === true || website.delay_total_count !== undefined;
+    const delayTotalCount = website.delay_total_count === true;
+
     isFetching = true;
     let _search = $searchListView;
 
@@ -185,7 +186,7 @@
     if(delayTotalCount){
         fetchPageRecordsTotal(queryObject);
     }
-      console.log(delayTotalCount)
+
     old_search = $searchListView;
     if (delayTotalCount === false){
         total = resp.attributes.total;
