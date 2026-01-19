@@ -49,7 +49,7 @@ export async function saveEntry(
     try {
         await Dmart.request({
             space_name: space_name,
-            request_type: resource_type === ResourceType.user ? RequestType.update : RequestType.replace,
+            request_type: RequestType.update,
             records: [{
                 resource_type: resource_type,
                 shortname: shortname,
