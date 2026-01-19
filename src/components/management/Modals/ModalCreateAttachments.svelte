@@ -123,7 +123,7 @@
                 response = await Dmart.request({
                     space_name,
                     request_type: isUpdateMode
-                        ? RequestType.replace
+                        ? RequestType.update
                         : RequestType.create,
                     records: [
                         removeEmpty({
@@ -215,7 +215,7 @@
                 response = await Dmart.request({
                     space_name,
                     request_type: isUpdateMode
-                        ? RequestType.replace
+                        ? RequestType.update
                         : RequestType.create,
                     records: [
                         removeEmpty({
